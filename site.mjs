@@ -11,7 +11,7 @@ export default {
   ctaText: "Открыть официальный сайт 1win",
   heroAlt: ["zerkalo", "Зеркало на сегодня"],
   cssVersion: 1,
-  metrika: null, // ID счётчика Метрики — добавить после создания
+  metrika: 113090391,
   indexnow: "5c81a3f7d92e4b60a7c13e58f024d9b6",
   verification: [["yandex-verification","29ce33b849001dd3"]],
   bonusHeadline: "Бонус новым игрокам: +500% на первые четыре депозита",
