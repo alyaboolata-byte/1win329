@@ -1,0 +1,70 @@
+// Генератор брендового лендинга. Контент — в site.mjs, шаблон — здесь.
+import { mkdir, writeFile, cp } from "node:fs/promises";
+import { join } from "node:path";
+import site from "./site.mjs";
+
+const root = new URL(".", import.meta.url).pathname;
+const out = join(root, "dist");
+const esc = v => String(v).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
+const url = p => site.origin + (p === "/" ? "/" : `/${p}/`);
+
+const nav = site.nav.map(([p,t]) => `<a href="${p==="/"?"/":`/${p}/`}">${esc(t)}</a>`).join("");
+const footNav = site.footNav.map(([p,t]) => `<a href="/${p}/">${esc(t)}</a>`).join("");
+
+function shell({ slug, title, description, h1, lead, body, schema = "WebPage", faq = null }) {
+  const canonical = url(slug);
+  const ld = [{ "@context":"https://schema.org", "@type":"WebSite", name: site.brandName, url: site.origin, inLanguage:"ru-RU" },
+              { "@context":"https://schema.org", "@type": schema, name: h1, url: canonical, inLanguage:"ru-RU", isPartOf:{ "@type":"WebSite", url: site.origin } }];
+  if (faq) ld.push({ "@context":"https://schema.org", "@type":"FAQPage",
+    mainEntity: faq.map(([q,a]) => ({ "@type":"Question", name:q, acceptedAnswer:{ "@type":"Answer", text:a } })) });
+  return `<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(title)}</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${canonical}">
+<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${canonical}"><meta property="og:type" content="website"><meta property="og:locale" content="ru_RU">
+<meta name="theme-color" content="#0a1330"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css?v=${site.cssVersion}">
+${site.verification.map(([n,c]) => `<meta name="${n}" content="${c}">`).join("")}
+<script type="application/ld+json">${JSON.stringify(ld)}</script>
+${site.metrika ? `<script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(${site.metrika},"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});</script><noscript><div><img src="https://mc.yandex.ru/watch/${site.metrika}" style="position:absolute;left:-9999px" alt=""></div></noscript>` : ""}
+</head><body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="hdr"><div class="wrap hdr-in"><a class="logo" href="/">${esc(site.logo[0])}<span>${esc(site.logo[1])}</span></a>
+<nav class="nav" id="nav" aria-label="Главное меню">${nav}</nav>
+<div class="hdr-cta"><a class="btn btn-ghost" href="/vhod/">Вход</a><a class="btn btn-main" href="/registraciya/">Регистрация</a></div>
+<button class="burger" aria-label="Меню" onclick="document.getElementById('nav').classList.toggle('open')">☰</button></div></header>
+<main id="main">
+<section class="hero"><div class="wrap"><p class="crumbs"><a href="/">Главная</a>${slug==="/"?"":` <span>›</span> ${esc(h1)}`}</p>
+<span class="badge">18+</span><h1>${esc(h1)}</h1><p class="lead">${esc(lead)}</p>
+<div class="hero-cta"><a class="btn btn-main btn-lg" href="${site.aff}" rel="nofollow sponsored noopener" target="_blank">${esc(site.ctaText)}</a><a class="btn btn-ghost btn-lg" href="/${site.heroAlt[0]}/">${esc(site.heroAlt[1])}</a></div>
+<p class="rg">Азартные игры связаны с риском. Играйте ответственно.</p></div></section>
+<div class="wrap grid"><article class="art">${body}</article>
+<aside class="side"><div class="card"><strong>Разделы</strong>${site.side.map(([p,t]) => `<a href="/${p}/">${esc(t)}</a>`).join("")}</div>
+<div class="card promo"><strong>${esc(site.brandName)}</strong><p>${esc(site.sideText)}</p><a class="btn btn-main" href="${site.aff}" rel="nofollow sponsored noopener" target="_blank">Регистрация</a></div><div class="card"><!-- xlink --><strong>Другие букмекеры</strong><a href="https://westbet.ru/" rel="noopener">1xBet — обзор и зеркало</a><a href="https://casinoblog.ru/" rel="noopener">1win — казино и ставки</a><a href="https://stavkacity.ru/" rel="noopener">Прогнозы на спорт</a></div></aside></div>
+</main>
+<footer class="ftr"><div class="wrap"><nav class="ftr-nav">${footNav}</nav>
+<p class="ftr-note">${esc(site.footer)}</p><p class="ftr-copy">© ${new Date().getFullYear()} ${esc(site.domain)} · 18+</p></div></footer>
+<script>document.addEventListener('click',function(e){var a=e.target.closest('a[rel~="sponsored"]');if(!a||typeof ym!=='function')return;ym(${site.metrika||0},'reachGoal','cta_click',{page:location.pathname});});</script>
+</body></html>`;
+}
+
+const bonusCard = () => `<div class="bonus"><div><span class="eyebrow">Приветственное предложение</span><strong>${esc(site.bonusHeadline)}</strong><p>${esc(site.bonusNote)}</p></div><a class="btn btn-main" href="${site.aff}" rel="nofollow sponsored noopener" target="_blank">${esc(site.ctaText)}</a></div>`;
+const faqBlock = faq => `<h2>Частые вопросы</h2>${faq.map(([q,a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}`;
+
+async function emit(slug, html) {
+  const dir = slug === "/" ? out : join(out, slug);
+  await mkdir(dir, { recursive: true });
+  await writeFile(join(dir, "index.html"), html);
+}
+
+await mkdir(out, { recursive: true });
+const urls = [];
+for (const p of site.pages) {
+  const body = (p.hero ? bonusCard() : "") + p.body + (p.faq ? faqBlock(p.faq) : "");
+  await emit(p.slug, shell({ ...p, body, schema: p.faq ? "WebPage" : "Article" }));
+  urls.push([url(p.slug), p.priority ?? 0.7]);
+}
+await emit("404", shell({ slug:"404", title:"Страница не найдена", description:"Страница не найдена", h1:"Страница не найдена", lead:"Такой страницы нет. Вернитесь на главную.", body:"" }).replace('<link rel="canonical"', '<meta name="robots" content="noindex"><link rel="canonical"'));
+await writeFile(join(out, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([u,pr]) => `  <url><loc>${u}</loc><changefreq>weekly</changefreq><priority>${pr}</priority></url>`).join("\n")}\n</urlset>\n`);
+await writeFile(join(out, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /404/\n\nUser-agent: Yandex\nAllow: /\nClean-param: utm_source&utm_medium&utm_campaign&utm_term&utm_content&sub_id\n\nSitemap: ${site.origin}/sitemap.xml\nHost: ${site.domain}\n`);
+await writeFile(join(out, `${site.indexnow}.txt`), site.indexnow);
+await cp(join(root, "style.css"), join(out, "style.css"));
+await cp(join(root, "favicon.svg"), join(out, "favicon.svg"));
+console.log(`Built ${urls.length} pages → dist/`);
