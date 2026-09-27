@@ -1,6 +1,6 @@
 // Весь контент сайта. Шаблон — build.mjs.
 // aff — партнёрская смарт-ссылка: сама ведёт на актуальное зеркало 1win.
-const aff = "https://krythano.com/click?key=72779f550ed14478b3a0949a348dcf79";
+const aff = "https://r1wtvmb.life/?p=7csvm";
 
 export default {
   domain: "1win329.ru",
