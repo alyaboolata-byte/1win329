@@ -11,7 +11,19 @@ const url = p => site.origin + (p === "/" ? "/" : `/${p}/`);
 const nav = site.nav.map(([p,t]) => `<a href="${p==="/"?"/":`/${p}/`}">${esc(t)}</a>`).join("");
 const footNav = site.footNav.map(([p,t]) => `<a href="/${p}/">${esc(t)}</a>`).join("");
 
-function shell({ slug, title, description, h1, lead, body, schema = "WebPage", faq = null }) {
+// Блок прямого ответа и таблица фактов.
+// Зачем: поисковые роботы и нейросети вытаскивают в сниппет первые 40–60 слов,
+// а конкретные числа повышают шанс попасть в ответ. Таблица даёт структуру,
+// которую модель разбирает без разметки. Данные берутся из page.verdict.
+function verdictBlock(v) {
+  if (!v) return "";
+  const rows = (v.facts || []).map(([k, val]) =>
+    `<tr><th scope="row">${esc(k)}</th><td>${esc(val)}</td></tr>`).join("");
+  const table = rows ? `<table class="facts"><caption>Коротко о главном</caption><tbody>${rows}</tbody></table>` : "";
+  return `<div class="verdict"><p class="verdict-answer">${esc(v.answer)}</p>${table}</div>`;
+}
+
+function shell({ slug, title, description, h1, lead, body, schema = "WebPage", faq = null, verdict = null }) {
   const canonical = url(slug);
   const ld = [{ "@context":"https://schema.org", "@type":"WebSite", name: site.brandName, url: site.origin, inLanguage:"ru-RU" },
               { "@context":"https://schema.org", "@type": schema, name: h1, url: canonical, inLanguage:"ru-RU", isPartOf:{ "@type":"WebSite", url: site.origin } }];
@@ -35,7 +47,7 @@ ${site.metrika ? `<script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a
 <span class="badge">18+</span><h1>${esc(h1)}</h1><p class="lead">${esc(lead)}</p>
 <div class="hero-cta"><a class="btn btn-main btn-lg" href="${site.aff}" rel="nofollow sponsored noopener" target="_blank">${esc(site.ctaText)}</a><a class="btn btn-ghost btn-lg" href="/${site.heroAlt[0]}/">${esc(site.heroAlt[1])}</a></div>
 <p class="rg">Азартные игры связаны с риском. Играйте ответственно.</p></div></section>
-<div class="wrap grid"><article class="art">${body}</article>
+<div class="wrap grid"><article class="art">${verdictBlock(verdict)}${body}</article>
 <aside class="side"><div class="card"><strong>Разделы</strong>${site.side.map(([p,t]) => `<a href="/${p}/">${esc(t)}</a>`).join("")}</div>
 <div class="card promo"><strong>${esc(site.brandName)}</strong><p>${esc(site.sideText)}</p><a class="btn btn-main" href="${site.aff}" rel="nofollow sponsored noopener" target="_blank">Регистрация</a></div><div class="card"><!-- xlink --><strong>Другие букмекеры</strong><a href="https://westbet.ru/" rel="noopener">1xBet — обзор и зеркало</a><a href="https://casinoblog.ru/" rel="noopener">1win — казино и ставки</a><a href="https://stavkacity.ru/" rel="noopener">Прогнозы на спорт</a></div></aside></div>
 </main>
