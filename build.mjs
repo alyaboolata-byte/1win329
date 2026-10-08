@@ -2,6 +2,7 @@
 import { mkdir, writeFile, cp } from "node:fs/promises";
 import { join } from "node:path";
 import site from "./site.mjs";
+import articles from "./articles.mjs";
 
 const root = new URL(".", import.meta.url).pathname;
 const out = join(root, "dist");
@@ -88,7 +89,7 @@ async function emit(slug, html) {
 await mkdir(out, { recursive: true });
 const urls = [];
 for (const p of site.pages) {
-  const body = (p.hero ? bonusCard() : "") + p.body + (p.faq ? faqBlock(p.faq) : "");
+  const body = (p.hero ? bonusCard() : "") + p.body + (articles[p.slug] || "") + (p.faq ? faqBlock(p.faq) : "");
   await emit(p.slug, shell({ ...p, body, schema: p.faq ? "WebPage" : "Article" }));
   urls.push([url(p.slug), p.priority ?? 0.7]);
 }
