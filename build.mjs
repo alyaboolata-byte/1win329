@@ -40,18 +40,18 @@ ${site.metrika ? `<script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a
 <a class="skip" href="#main">К содержанию</a>
 <header class="hdr"><div class="wrap hdr-in"><a class="logo" href="/">${esc(site.logo[0])}<span>${esc(site.logo[1])}</span></a>
 <nav class="nav" id="nav" aria-label="Главное меню">${nav}</nav>
-<div class="hdr-cta"><a class="btn btn-ghost" href="/vhod/">Вход</a><a class="btn btn-main" href="/registraciya/">Регистрация</a></div>
+<div class="hdr-cta"><a class="hdr-grab" href="${site.aff}" rel="nofollow sponsored noopener" target="_blank"><img src="/img/grab-bonus.png" alt="Grab your bonus — 1win" height="40"></a><a class="btn btn-ghost" href="/vhod/">Вход</a><a class="btn btn-main" href="/registraciya/">Регистрация</a></div>
 <button class="burger" aria-label="Меню" onclick="document.getElementById('nav').classList.toggle('open')">☰</button></div></header>
 <main id="main">
 <section class="hero"><div class="wrap"><p class="crumbs"><a href="/">Главная</a>${slug==="/"?"":` <span>›</span> ${esc(h1)}`}</p>
 <span class="badge">18+</span><h1>${esc(h1)}</h1><p class="lead">${esc(lead)}</p>
 <div class="hero-cta"><a class="btn btn-main btn-lg" href="${site.aff}" rel="nofollow sponsored noopener" target="_blank">${esc(site.ctaText)}</a><a class="btn btn-ghost btn-lg" href="/${site.heroAlt[0]}/">${esc(site.heroAlt[1])}</a></div>
 <p class="rg">Азартные игры связаны с риском. Играйте ответственно.</p></div></section>
-<div class="wrap grid"><article class="art">${verdictBlock(verdict)}${hero ? promoBlock() : ""}${body}</article>
+<div class="wrap grid"><article class="art">${articleBanner(slug)}${verdictBlock(verdict)}${hero ? promoBlock() : ""}${body}</article>
 <aside class="side"><div class="card"><strong>Разделы</strong>${site.side.map(([p,t]) => `<a href="/${p}/">${esc(t)}</a>`).join("")}</div>
 <div class="card promo"><strong>${esc(site.brandName)}</strong><p>${esc(site.sideText)}</p><a class="btn btn-main" href="${site.aff}" rel="nofollow sponsored noopener" target="_blank">Регистрация</a></div><div class="card"><!-- xlink --><strong>Другие букмекеры</strong><a href="https://westbet.ru/" rel="noopener">1xBet — обзор и зеркало</a><a href="https://casinoblog.ru/" rel="noopener">1win — казино и ставки</a><a href="https://stavkacity.ru/" rel="noopener">Прогнозы на спорт</a></div></aside></div>
 </main>
-<footer class="ftr"><div class="wrap"><nav class="ftr-nav">${footNav}</nav>
+${bottomSupport()}<footer class="ftr"><div class="wrap"><nav class="ftr-nav">${footNav}</nav>
 <p class="ftr-note">${esc(site.footer)}</p><p class="ftr-copy">© ${new Date().getFullYear()} ${esc(site.domain)} · 18+</p></div></footer>
 <script>document.addEventListener('click',function(e){var a=e.target.closest('a[rel~="sponsored"]');if(!a||typeof ym!=='function')return;ym(${site.metrika||0},'reachGoal','cta_click',{page:location.pathname});});</script>
 </body></html>`;
@@ -62,8 +62,20 @@ const bannerLink = ({ src, alt }) => `<a class="banner" href="${site.aff}" rel="
 const promoBlock = () => {
   const [gift, dep, cashback, support, grab] = site.banners;
   const card = (bn, cta, cls = "btn-green") => `<div class="pcard"><a class="pimg" href="${site.aff}" rel="nofollow sponsored noopener" target="_blank"><img src="${bn.src}" alt="${esc(bn.alt)}" loading="lazy"></a><a class="btn ${cls}" href="${site.aff}" rel="nofollow sponsored noopener" target="_blank">${cta}</a></div>`;
-  return `<section class="promo-block" aria-label="Акции"><h2>Акции и бонусы 1win</h2><div class="promo-grid">${card(gift,"Забрать бонус")}${card(dep,"Получить +100%")}${card(cashback,"Вернуть кешбэк")}</div><div class="pcard pwide"><a class="pimg" href="${site.aff}" rel="nofollow sponsored noopener" target="_blank"><img src="${support.src}" alt="${esc(support.alt)}" loading="lazy"></a><a class="btn btn-main" href="${site.aff}" rel="nofollow sponsored noopener" target="_blank">Связаться с поддержкой</a></div><a class="pstrip" href="${site.aff}" rel="nofollow sponsored noopener" target="_blank"><img src="${grab.src}" alt="${esc(grab.alt)}" loading="lazy"></a></section>`;
+  return `<section class="promo-block" aria-label="Акции"><h2>Акции и бонусы 1win</h2><div class="promo-grid">${card(gift,"Забрать бонус")}${card(dep,"Получить +100%")}${card(cashback,"Вернуть кешбэк")}</div></section>`;
 };
+const bottomSupport = () => `<section class="bottom-support"><a class="bs-link" href="${site.aff}" rel="nofollow sponsored noopener" target="_blank" aria-label="Связаться с поддержкой 1win"><img src="/img/support-bottom.png" alt="Поддержка 1win 24/7 — связаться с поддержкой" width="1046" height="216" loading="lazy"></a></section>`;
+// тематические баннеры для статей — по слагу страницы
+const pageBanner = {
+  registraciya: ["bonus-100.png", "+100% на первый депозит 1win"],
+  bonus: ["bonus-600.webp", "Бонус до 600% на первые четыре депозита 1win"],
+  casino: ["cashback-30.webp", "Кешбэк до 30% в казино 1win"],
+  zerkalo: ["bonus-gift.webp", "1 доступный бонус 1win"],
+  vhod: ["bonus-gift.webp", "1 доступный бонус 1win"],
+  sport: ["bonus-orange.png", "+100% на первый депозит 1win"],
+  skachat: ["bonus-orange.png", "+100% на первый депозит 1win"],
+};
+const articleBanner = slug => pageBanner[slug] ? `<a class="banner art-banner" href="${site.aff}" rel="nofollow sponsored noopener" target="_blank"><img src="/img/${pageBanner[slug][0]}" alt="${esc(pageBanner[slug][1])}" loading="lazy"></a>` : "";
 const bonusCard = () => `${site.heroBanner ? `<a class="banner banner-hero" href="${site.aff}" rel="nofollow sponsored noopener" target="_blank"><img src="${site.heroBanner.src}" alt="${esc(site.heroBanner.alt)}" width="1034" height="394"></a>` : ""}<div class="bonus"><div><span class="eyebrow">Приветственное предложение</span><strong>${esc(site.bonusHeadline)}</strong><p>${esc(site.bonusNote)}</p></div><a class="btn btn-main" href="${site.aff}" rel="nofollow sponsored noopener" target="_blank">${esc(site.ctaText)}</a></div>`;
 const faqBlock = faq => `<h2>Частые вопросы</h2>${faq.map(([q,a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}`;
 
