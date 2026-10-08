@@ -23,7 +23,7 @@ function verdictBlock(v) {
   return `<div class="verdict"><p class="verdict-answer">${esc(v.answer)}</p>${table}</div>`;
 }
 
-function shell({ slug, title, description, h1, lead, body, schema = "WebPage", faq = null, verdict = null }) {
+function shell({ slug, title, description, h1, lead, body, schema = "WebPage", faq = null, verdict = null, hero = false }) {
   const canonical = url(slug);
   const ld = [{ "@context":"https://schema.org", "@type":"WebSite", name: site.brandName, url: site.origin, inLanguage:"ru-RU" },
               { "@context":"https://schema.org", "@type": schema, name: h1, url: canonical, inLanguage:"ru-RU", isPartOf:{ "@type":"WebSite", url: site.origin } }];
@@ -47,9 +47,9 @@ ${site.metrika ? `<script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a
 <span class="badge">18+</span><h1>${esc(h1)}</h1><p class="lead">${esc(lead)}</p>
 <div class="hero-cta"><a class="btn btn-main btn-lg" href="${site.aff}" rel="nofollow sponsored noopener" target="_blank">${esc(site.ctaText)}</a><a class="btn btn-ghost btn-lg" href="/${site.heroAlt[0]}/">${esc(site.heroAlt[1])}</a></div>
 <p class="rg">Азартные игры связаны с риском. Играйте ответственно.</p></div></section>
-<div class="wrap grid"><article class="art">${verdictBlock(verdict)}${body}</article>
+<div class="wrap grid"><article class="art">${verdictBlock(verdict)}${hero ? promoBlock() : ""}${body}</article>
 <aside class="side"><div class="card"><strong>Разделы</strong>${site.side.map(([p,t]) => `<a href="/${p}/">${esc(t)}</a>`).join("")}</div>
-<div class="card banners">${site.banners.map(bannerLink).join("")}</div><div class="card promo"><strong>${esc(site.brandName)}</strong><p>${esc(site.sideText)}</p><a class="btn btn-main" href="${site.aff}" rel="nofollow sponsored noopener" target="_blank">Регистрация</a></div><div class="card"><!-- xlink --><strong>Другие букмекеры</strong><a href="https://westbet.ru/" rel="noopener">1xBet — обзор и зеркало</a><a href="https://casinoblog.ru/" rel="noopener">1win — казино и ставки</a><a href="https://stavkacity.ru/" rel="noopener">Прогнозы на спорт</a></div></aside></div>
+<div class="card promo"><strong>${esc(site.brandName)}</strong><p>${esc(site.sideText)}</p><a class="btn btn-main" href="${site.aff}" rel="nofollow sponsored noopener" target="_blank">Регистрация</a></div><div class="card"><!-- xlink --><strong>Другие букмекеры</strong><a href="https://westbet.ru/" rel="noopener">1xBet — обзор и зеркало</a><a href="https://casinoblog.ru/" rel="noopener">1win — казино и ставки</a><a href="https://stavkacity.ru/" rel="noopener">Прогнозы на спорт</a></div></aside></div>
 </main>
 <footer class="ftr"><div class="wrap"><nav class="ftr-nav">${footNav}</nav>
 <p class="ftr-note">${esc(site.footer)}</p><p class="ftr-copy">© ${new Date().getFullYear()} ${esc(site.domain)} · 18+</p></div></footer>
@@ -58,6 +58,12 @@ ${site.metrika ? `<script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a
 }
 
 const bannerLink = ({ src, alt }) => `<a class="banner" href="${site.aff}" rel="nofollow sponsored noopener" target="_blank"><img src="${src}" alt="${esc(alt)}" loading="lazy" width="600"></a>`;
+// Блок акций: сетка карточек с кнопками, широкий баннер поддержки, кнопка-полоса.
+const promoBlock = () => {
+  const [gift, dep, cashback, support, grab] = site.banners;
+  const card = (bn, cta, cls = "btn-green") => `<div class="pcard"><a class="pimg" href="${site.aff}" rel="nofollow sponsored noopener" target="_blank"><img src="${bn.src}" alt="${esc(bn.alt)}" loading="lazy"></a><a class="btn ${cls}" href="${site.aff}" rel="nofollow sponsored noopener" target="_blank">${cta}</a></div>`;
+  return `<section class="promo-block" aria-label="Акции"><h2>Акции и бонусы 1win</h2><div class="promo-grid">${card(gift,"Забрать бонус")}${card(dep,"Получить +100%")}${card(cashback,"Вернуть кешбэк")}</div><div class="pcard pwide"><a class="pimg" href="${site.aff}" rel="nofollow sponsored noopener" target="_blank"><img src="${support.src}" alt="${esc(support.alt)}" loading="lazy"></a><a class="btn btn-main" href="${site.aff}" rel="nofollow sponsored noopener" target="_blank">Связаться с поддержкой</a></div><a class="pstrip" href="${site.aff}" rel="nofollow sponsored noopener" target="_blank"><img src="${grab.src}" alt="${esc(grab.alt)}" loading="lazy"></a></section>`;
+};
 const bonusCard = () => `${site.heroBanner ? `<a class="banner banner-hero" href="${site.aff}" rel="nofollow sponsored noopener" target="_blank"><img src="${site.heroBanner.src}" alt="${esc(site.heroBanner.alt)}" width="1034" height="394"></a>` : ""}<div class="bonus"><div><span class="eyebrow">Приветственное предложение</span><strong>${esc(site.bonusHeadline)}</strong><p>${esc(site.bonusNote)}</p></div><a class="btn btn-main" href="${site.aff}" rel="nofollow sponsored noopener" target="_blank">${esc(site.ctaText)}</a></div>`;
 const faqBlock = faq => `<h2>Частые вопросы</h2>${faq.map(([q,a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}`;
 

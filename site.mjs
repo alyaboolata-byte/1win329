@@ -10,7 +10,7 @@ export default {
   aff,
   ctaText: "Открыть официальный сайт 1win",
   heroAlt: ["zerkalo", "Зеркало на сегодня"],
-  cssVersion: 7,
+  cssVersion: 9,
   metrika: 113090391,
   indexnow: "5c81a3f7d92e4b60a7c13e58f024d9b6",
   verification: [["yandex-verification","29ce33b849001dd3"],["msvalidate.01","F512EF83F18DED91364EBC60BF64807E"]],
