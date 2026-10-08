@@ -79,4 +79,5 @@ await writeFile(join(out, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /40
 await writeFile(join(out, `${site.indexnow}.txt`), site.indexnow);
 await cp(join(root, "style.css"), join(out, "style.css"));
 await cp(join(root, "favicon.svg"), join(out, "favicon.svg"));
+await cp(join(root, "58ead5596ddf95c468005924e1bfb3ac.txt"), join(out, "58ead5596ddf95c468005924e1bfb3ac.txt"));
 console.log(`Built ${urls.length} pages → dist/`);

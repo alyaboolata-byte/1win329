@@ -1,6 +1,6 @@
 // Весь контент сайта. Шаблон — build.mjs.
 // aff — партнёрская смарт-ссылка: сама ведёт на актуальное зеркало 1win.
-const aff = "https://r1wtvmb.life/?p=7csvm";
+const aff = "https://vyrexlabs.com/click?key=e5e043190c484d3aa84b2f039496db1a";
 
 export default {
   domain: "1win329.ru",
@@ -10,7 +10,7 @@ export default {
   aff,
   ctaText: "Открыть официальный сайт 1win",
   heroAlt: ["zerkalo", "Зеркало на сегодня"],
-  cssVersion: 2,
+  cssVersion: 3,
   metrika: 113090391,
   indexnow: "5c81a3f7d92e4b60a7c13e58f024d9b6",
   verification: [["yandex-verification","29ce33b849001dd3"],["msvalidate.01","F512EF83F18DED91364EBC60BF64807E"]],
@@ -80,6 +80,7 @@ export default {
 <tr><td>1вин скачать, скачать 1вин на андроид, 1win официальный скачать</td><td>приложение для телефона</td><td><a href="/skachat/">скачать</a></td></tr>
 <tr><td>1win casino, 1вин казино</td><td>слоты, live и краш-игры</td><td><a href="/casino/">казино</a></td></tr>
 <tr><td>1win отзывы, 1win рабочий, сегодня 1win</td><td>что спрашивают чаще всего</td><td><a href="/faq/">вопросы</a></td></tr>
+<tr><td>ван вин 1win, 1win ван, 1win официальный 1</td><td>название на слух и с опечаткой — площадка та же</td><td>эта страница</td></tr>
 </tbody>
 </table>
 </div>
