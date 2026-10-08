@@ -49,7 +49,7 @@ ${site.metrika ? `<script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a
 <p class="rg">Азартные игры связаны с риском. Играйте ответственно.</p></div></section>
 <div class="wrap grid"><article class="art">${verdictBlock(verdict)}${body}</article>
 <aside class="side"><div class="card"><strong>Разделы</strong>${site.side.map(([p,t]) => `<a href="/${p}/">${esc(t)}</a>`).join("")}</div>
-<div class="card promo"><strong>${esc(site.brandName)}</strong><p>${esc(site.sideText)}</p><a class="btn btn-main" href="${site.aff}" rel="nofollow sponsored noopener" target="_blank">Регистрация</a></div><div class="card"><!-- xlink --><strong>Другие букмекеры</strong><a href="https://westbet.ru/" rel="noopener">1xBet — обзор и зеркало</a><a href="https://casinoblog.ru/" rel="noopener">1win — казино и ставки</a><a href="https://stavkacity.ru/" rel="noopener">Прогнозы на спорт</a></div></aside></div>
+<div class="card banners">${site.banners.map(bannerLink).join("")}</div><div class="card promo"><strong>${esc(site.brandName)}</strong><p>${esc(site.sideText)}</p><a class="btn btn-main" href="${site.aff}" rel="nofollow sponsored noopener" target="_blank">Регистрация</a></div><div class="card"><!-- xlink --><strong>Другие букмекеры</strong><a href="https://westbet.ru/" rel="noopener">1xBet — обзор и зеркало</a><a href="https://casinoblog.ru/" rel="noopener">1win — казино и ставки</a><a href="https://stavkacity.ru/" rel="noopener">Прогнозы на спорт</a></div></aside></div>
 </main>
 <footer class="ftr"><div class="wrap"><nav class="ftr-nav">${footNav}</nav>
 <p class="ftr-note">${esc(site.footer)}</p><p class="ftr-copy">© ${new Date().getFullYear()} ${esc(site.domain)} · 18+</p></div></footer>
@@ -57,7 +57,8 @@ ${site.metrika ? `<script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a
 </body></html>`;
 }
 
-const bonusCard = () => `<div class="bonus"><div><span class="eyebrow">Приветственное предложение</span><strong>${esc(site.bonusHeadline)}</strong><p>${esc(site.bonusNote)}</p></div><a class="btn btn-main" href="${site.aff}" rel="nofollow sponsored noopener" target="_blank">${esc(site.ctaText)}</a></div>`;
+const bannerLink = ({ src, alt }) => `<a class="banner" href="${site.aff}" rel="nofollow sponsored noopener" target="_blank"><img src="${src}" alt="${esc(alt)}" loading="lazy" width="600"></a>`;
+const bonusCard = () => `${site.heroBanner ? `<a class="banner banner-hero" href="${site.aff}" rel="nofollow sponsored noopener" target="_blank"><img src="${site.heroBanner.src}" alt="${esc(site.heroBanner.alt)}" width="1034" height="394"></a>` : ""}<div class="bonus"><div><span class="eyebrow">Приветственное предложение</span><strong>${esc(site.bonusHeadline)}</strong><p>${esc(site.bonusNote)}</p></div><a class="btn btn-main" href="${site.aff}" rel="nofollow sponsored noopener" target="_blank">${esc(site.ctaText)}</a></div>`;
 const faqBlock = faq => `<h2>Частые вопросы</h2>${faq.map(([q,a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}`;
 
 async function emit(slug, html) {
@@ -79,5 +80,6 @@ await writeFile(join(out, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /40
 await writeFile(join(out, `${site.indexnow}.txt`), site.indexnow);
 await cp(join(root, "style.css"), join(out, "style.css"));
 await cp(join(root, "favicon.svg"), join(out, "favicon.svg"));
+await cp(join(root, "img"), join(out, "img"), { recursive: true });
 await cp(join(root, "58ead5596ddf95c468005924e1bfb3ac.txt"), join(out, "58ead5596ddf95c468005924e1bfb3ac.txt"));
 console.log(`Built ${urls.length} pages → dist/`);
