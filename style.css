@@ -136,3 +136,31 @@ h1{font-size:clamp(30px,4.6vw,48px);line-height:1.12;margin:0 0 14px;letter-spac
 /* тематический баннер в начале статьи */
 .art .art-banner{margin:0 0 26px}
 .art .art-banner img{border-radius:16px;width:100%;height:auto}
+
+/* нижний блок поддержки: тёмная карточка, как на референсе */
+.bottom-support{background:#f4f5f9;padding:34px 16px 40px}
+.bs-card{position:relative;max-width:1046px;margin:0 auto;min-height:150px;background:#1d1f24;border-radius:20px;padding:28px 260px 28px 30px;display:flex;align-items:center;overflow:visible;box-shadow:0 10px 30px rgba(15,23,42,.12)}
+.bs-card::before{content:"";position:absolute;right:120px;top:50%;transform:translate(0,-50%);width:360px;height:200px;background:radial-gradient(closest-side,rgba(20,110,255,.55),transparent);pointer-events:none;border-radius:50%}
+.bs-text{position:relative;z-index:1;max-width:420px}
+.bs-title{color:#fff;font-size:22px;font-weight:800;display:flex;align-items:center;gap:10px;margin:0 0 6px}
+.bs-pill{background:#1c74ff;color:#fff;font-size:14px;font-weight:700;padding:3px 10px;border-radius:999px}
+.bs-text p{margin:0;color:#9aa0ab;font-size:15px;line-height:1.45}
+.bs-agent{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:200px;width:auto;z-index:1;pointer-events:none}
+.bs-btn{position:absolute;right:28px;top:50%;transform:translateY(-50%);z-index:2;background:#1c74ff;color:#fff;font-weight:700;font-size:16px;padding:14px 26px;border-radius:12px;white-space:nowrap;text-decoration:none;transition:filter .15s}
+.bs-btn:hover{filter:brightness(1.08);text-decoration:none}
+@media(max-width:900px){
+  .bs-card{padding:24px 24px 150px;flex-direction:column;align-items:flex-start;min-height:0}
+  .bs-agent{height:140px;bottom:auto;top:0;transform:translateX(-50%)}
+  .bs-card::before{display:none}
+  .bs-btn{position:static;transform:none;width:100%;text-align:center;margin-top:0}
+}
+/* мягкие края фото поддержки: растворяются в тёмной карточке */
+.bs-agent{-webkit-mask-image:radial-gradient(ellipse 46% 52% at 50% 58%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 46% 52% at 50% 58%,#000 62%,transparent 100%)}
+/* мобильный: фото в потоке между текстом и кнопкой, без наложений */
+@media(max-width:900px){
+  .bs-card{padding:24px 20px 24px;flex-direction:column;align-items:stretch;gap:16px;min-height:0}
+  .bs-text{max-width:none}
+  .bs-agent{position:relative;left:auto;bottom:auto;top:auto;transform:none;height:180px;width:auto;align-self:center;margin:0;-webkit-mask-image:none;mask-image:none}
+  .bs-btn{position:static;transform:none;width:100%;text-align:center}
+  .bs-card::before{display:none}
+}

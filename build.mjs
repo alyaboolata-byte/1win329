@@ -65,7 +65,7 @@ const promoBlock = () => {
   const card = (bn, cta, cls = "btn-green") => `<div class="pcard"><a class="pimg" href="${site.aff}" rel="nofollow sponsored noopener" target="_blank"><img src="${bn.src}" alt="${esc(bn.alt)}" loading="lazy"></a><a class="btn ${cls}" href="${site.aff}" rel="nofollow sponsored noopener" target="_blank">${cta}</a></div>`;
   return `<section class="promo-block" aria-label="Акции"><h2>Акции и бонусы 1win</h2><div class="promo-grid">${card(gift,"Забрать бонус")}${card(dep,"Получить +100%")}${card(cashback,"Вернуть кешбэк")}</div></section>`;
 };
-const bottomSupport = () => `<section class="bottom-support"><a class="bs-link" href="${site.aff}" rel="nofollow sponsored noopener" target="_blank" aria-label="Связаться с поддержкой 1win"><img src="/img/support-bottom-hd.webp" alt="Поддержка 1win 24/7 — связаться с поддержкой" width="2000" height="427" loading="lazy"></a></section>`;
+const bottomSupport = () => `<section class="bottom-support"><div class="bs-card"><div class="bs-text"><div class="bs-title">Поддержка <span class="bs-pill">24/7</span></div><p>Напишите нам, если остались вопросы</p></div><img class="bs-agent" src="/img/support-agent.png" alt="Консультант поддержки 1win" width="190" height="290" loading="lazy"><a class="bs-btn" href="${site.aff}" rel="nofollow sponsored noopener" target="_blank">Написать в поддержку</a></div></section>`;
 // тематические баннеры для статей — по слагу страницы
 const pageBanner = {
   registraciya: ["bonus-100.png", "+100% на первый депозит 1win"],
