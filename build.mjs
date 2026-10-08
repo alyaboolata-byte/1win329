@@ -65,7 +65,7 @@ const promoBlock = () => {
   const card = (bn, cta, cls = "btn-green") => `<div class="pcard"><a class="pimg" href="${site.aff}" rel="nofollow sponsored noopener" target="_blank"><img src="${bn.src}" alt="${esc(bn.alt)}" loading="lazy"></a><a class="btn ${cls}" href="${site.aff}" rel="nofollow sponsored noopener" target="_blank">${cta}</a></div>`;
   return `<section class="promo-block" aria-label="Акции"><h2>Акции и бонусы 1win</h2><div class="promo-grid">${card(gift,"Забрать бонус")}${card(dep,"Получить +100%")}${card(cashback,"Вернуть кешбэк")}</div></section>`;
 };
-const bottomSupport = () => `<section class="bottom-support"><a class="bs-link" href="${site.aff}" rel="nofollow sponsored noopener" target="_blank" aria-label="Связаться с поддержкой 1win"><img src="/img/support-bottom.png" alt="Поддержка 1win 24/7 — связаться с поддержкой" width="1046" height="216" loading="lazy"></a></section>`;
+const bottomSupport = () => `<section class="bottom-support"><a class="bs-link" href="${site.aff}" rel="nofollow sponsored noopener" target="_blank" aria-label="Связаться с поддержкой 1win"><img src="/img/support-bottom-hd.webp" alt="Поддержка 1win 24/7 — связаться с поддержкой" width="2000" height="427" loading="lazy"></a></section>`;
 // тематические баннеры для статей — по слагу страницы
 const pageBanner = {
   registraciya: ["bonus-100.png", "+100% на первый депозит 1win"],
