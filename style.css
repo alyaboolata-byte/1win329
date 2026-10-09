@@ -164,3 +164,6 @@ h1{font-size:clamp(30px,4.6vw,48px);line-height:1.12;margin:0 0 14px;letter-spac
   .bs-btn{position:static;transform:none;width:100%;text-align:center}
   .bs-card::before{display:none}
 }
+/* карточки акций: одинаковая высота картинок, кнопки на одной линии */
+.promo-grid .pimg{aspect-ratio:2.2/1;background:#0b1230}
+.promo-grid .pimg img{width:100%;height:100%;object-fit:cover}

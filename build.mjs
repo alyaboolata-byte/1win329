@@ -21,7 +21,7 @@ function verdictBlock(v) {
   const rows = (v.facts || []).map(([k, val]) =>
     `<tr><th scope="row">${esc(k)}</th><td>${esc(val)}</td></tr>`).join("");
   const table = rows ? `<table class="facts"><caption>Коротко о главном</caption><tbody>${rows}</tbody></table>` : "";
-  return `<div class="verdict"><p class="verdict-answer">${esc(v.answer)}</p>${table}</div>`;
+  return `<div class="verdict"><p class="verdict-answer">${esc(v.answer)}</p></div>`;
 }
 
 function shell({ slug, title, description, h1, lead, body, schema = "WebPage", faq = null, verdict = null, hero = false }) {
