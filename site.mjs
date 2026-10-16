@@ -1,6 +1,6 @@
 // Весь контент сайта. Шаблон — build.mjs.
 // aff — партнёрская смарт-ссылка: сама ведёт на актуальное зеркало 1win.
-const aff = "https://vyrexlabs.com/click?key=e5e043190c484d3aa84b2f039496db1a";
+const aff = "https://r1wlulu.life/?p=7csvm";
 
 export default {
   domain: "1win329.ru",
