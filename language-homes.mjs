@@ -109,7 +109,10 @@ export function extendLanguageHomes({out='dist',origin,variant,additions,token})
   if(!additions.some(c=>p==='/'+c+'/')){
    if(html.includes('<div class="drop-grid">'))html=html.replace('<div class="drop-grid">','<div class="drop-grid">'+extraLinks);
    else if(html.includes('<div class="language-list">'))html=html.replace('<div class="language-list">','<div class="language-list">'+extraLinks);
-   else if(!html.includes('class="locale-extra"'))html=html.replace('</header>','</header><nav class="locale-extra" aria-label="Languages">'+(rootPaths.has(p)?links:extraLinks)+'</nav>').replace('</head>','<style>'+css.split('@media')[0].split('.locale-extra{').slice(-1).map(s=>'.locale-extra{'+s).join('')+'</style></head>');
+   else if(!html.includes('class="seo-language-picker"')){
+    const picker='<details class="seo-language-picker"><summary aria-label="Выбрать язык">RU <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="m5 7 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></summary><nav aria-label="Языки сайта">'+links+'</nav></details>';
+    html=html.replace('<div class="hdr-cta">','<div class="hdr-cta">'+picker);
+   }
   }
   fs.writeFileSync(f,html);
  }
@@ -125,3 +128,4 @@ export function extendLanguageHomes({out='dist',origin,variant,additions,token})
  for(const url of newUrls){const f=path.join(out,new URL(url).pathname,'index.html');const h=fs.readFileSync(f,'utf8');if(!h.includes('<link rel="canonical" href="'+url+'">')||(h.match(/<h1[ >]/g)||[]).length!==1||/undefined|\[object Object\]/.test(h))throw Error('Invalid localized page '+url);}
  console.log('Added localized homes: '+newUrls.join(', ')+'; total sitemap URLs: '+urls.length);
 }
+

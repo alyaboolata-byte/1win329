@@ -167,3 +167,15 @@ h1{font-size:clamp(30px,4.6vw,48px);line-height:1.12;margin:0 0 14px;letter-spac
 /* карточки акций: одинаковая высота картинок, кнопки на одной линии */
 .promo-grid .pimg{aspect-ratio:2.2/1;background:#0b1230}
 .promo-grid .pimg img{width:100%;height:100%;object-fit:cover}
+
+/* Native accessible language menu: no horizontal strip or layout shift. */
+.seo-language-picker{position:relative;flex:none;color:#fff;z-index:60}
+.seo-language-picker summary{display:flex;align-items:center;gap:8px;min-height:42px;padding:8px 12px;border:1px solid #ffffff40;border-radius:10px;cursor:pointer;list-style:none;font:700 14px/1.2 system-ui,sans-serif}
+.seo-language-picker summary::-webkit-details-marker{display:none}
+.seo-language-picker nav{position:absolute;right:0;top:calc(100% + 10px);width:210px;max-width:calc(100vw - 32px);max-height:65vh;overflow:auto;padding:8px;background:#101a38;border:1px solid #ffffff30;border-radius:12px;box-shadow:0 12px 30px #0006}
+.seo-language-picker nav a{display:flex;align-items:center;min-height:44px;padding:9px 12px;color:#fff;text-decoration:none;border-radius:7px;font:600 15px/1.3 system-ui,sans-serif}
+.seo-language-picker nav a:hover,.seo-language-picker nav a:focus-visible{background:#ffffff20;outline-offset:2px}
+@media(max-width:600px){.hdr-grab{display:none!important}.hdr-in{gap:12px}.hdr-cta{margin-left:auto}}
+
+
+.table-wrap{max-width:100%;overflow-x:auto}.table-wrap table{width:100%}.table-wrap td,.table-wrap th{overflow-wrap:anywhere}
