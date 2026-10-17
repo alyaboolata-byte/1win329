@@ -125,6 +125,7 @@ export function updateSearchCopy({out,brand}){
   for(const [lang,list] of languageMaps)fs.writeFileSync(path.join(out,'sitemap-'+lang+'.xml'),xml(list));
   const bing=path.join(out,'BingSiteAuth.xml');
   if(!fs.existsSync(bing))fs.writeFileSync(bing,'<?xml version="1.0"?><users><user>0DE36A8DCEE7B75181435A6ED39F3AAC</user></users>');
+  fs.writeFileSync(path.join(out,'google9caaa3450099ab62.html'),'google-site-verification: google9caaa3450099ab62.html');
   // Build must fail rather than publish broken or unindexable sitemap entries.
   const errors=[],titles=new Map();
   for(const url of urls){
