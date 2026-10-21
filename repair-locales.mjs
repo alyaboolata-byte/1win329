@@ -127,6 +127,28 @@ for(const file of targets){
 }
 // Eliminate standalone language bars injected by legacy generators.
 for(const file of allFiles){let html=fs.readFileSync(file,'utf8');const bar=element(html,/<nav\b[^>]*class="locale-extra"[^>]*>/);if(bar){const old=bar;html=html.replace(old,'');const links=old.replace(/^<nav[^>]*>/,'').replace(/<\/nav>$/,'');const panel=element(html,/<div\b[^>]*class="(?:language-list|drop-grid|language-panel)"[^>]*>/);if(panel){const additions=[...links.matchAll(/<a\b[^>]*>[\s\S]*?<\/a>/g)].map(m=>m[0]).filter(a=>!panel.includes(a.match(/href="([^"]+)"/)?.[1]||' ')).join('');html=html.replace(panel,inner(panel,panel.replace(/^<div[^>]*>/,'').replace(/<\/div>$/,'')+additions));}else if(!targets.includes(file)){const header=element(html,/<header\b[^>]*>/);html=html.replace(header,header.replace('</header>','<details class="native-locale-picker"><summary>RU ⌄</summary><div>'+links+'</div></details></header>'));html=html.replace('</head>','<style>'+pickerCss+'</style></head>');}fs.writeFileSync(file,html);}}
+// Every locale uses the same native option markup, including legacy injections.
+for(const file of allFiles){
+ let html=fs.readFileSync(file,'utf8');
+ const code=html.match(/<html[^>]*lang="([^"]+)"/)?.[1];
+ for(const cls of ['language-panel','langs','drop-grid','language-list']){
+  const panel=element(html,new RegExp('<div\\b[^>]*class="'+cls+'"[^>]*>'));if(!panel)continue;
+  const options=[...panel.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)].filter(m=>/\b(?:hreflang|lang)="/.test(m[1]));if(!options.length)continue;
+  const seen=new Set();const links=options.map(m=>{
+   const c=m[1].match(/\b(?:hreflang|lang)="([^"]+)"/)?.[1];if(seen.has(c))return '';seen.add(c);
+   const href=m[1].match(/\bhref="([^"]+)"/)?.[1];if(!href)return '';
+   const active=c===code,short=c.toUpperCase(),name=names[c]||c;
+   let body=esc(name),attrs='';
+   if(cls==='language-panel'){attrs=' data-lang="'+c+'"';body='<span>'+esc(name)+'</span><span class="lang-code">'+short+(active?' ✓':'')+'</span>';}
+   if(cls==='langs'){attrs=active?' class="on"':'';body=short;}
+   return '<a'+attrs+' href="'+href+'" lang="'+c+'" hreflang="'+c+'"'+(active?' aria-current="page"':'')+'>'+body+'</a>';
+  }).join('');
+  const heading=panel.match(/<p\b[^>]*>[\s\S]*?<\/p>/)?.[0]||'';
+  html=html.replace(panel,inner(panel,heading+links));
+ }
+ if(html.includes('czech-language-link')||html.includes('Čeština · CS'))throw Error('Detached Czech option '+file);
+ fs.writeFileSync(file,html);
+}
 console.log('Native locale layouts restored: '+count+' on '+host);
 
 function css(kind){return pickerCss+(kind==='329'?'.hdr-in .nav{flex-wrap:nowrap}.hdr-in .nav a{white-space:nowrap}.hdr-in .nav{font-size:14px}@media(min-width:901px) and (max-width:1350px){.hdr-grab{display:none!important}}':'')+`.native-locale-content{max-width:100%;padding:40px 0 60px}.native-locale-content section{padding:24px 0;border-bottom:1px solid ${kind==='vin'?'#375372':'#94a3b844'}}.native-locale-content h2{font-size:clamp(24px,3vw,34px);line-height:1.25;margin:0 0 20px}.native-locale-content p{font-size:18px;line-height:1.75;max-width:880px;margin:0 0 18px}.native-locale-content details{padding:16px 0}.native-locale-content summary{cursor:pointer;font-weight:700}html{scroll-padding-top:110px}body{overflow-wrap:break-word}.language-list,.drop-grid,.language-panel{max-height:min(70dvh,560px);overflow:auto;overscroll-behavior:contain;z-index:100}.hero h1{overflow-wrap:anywhere}.hero .hero-cta,.hero .hero-actions,.hero .actions{flex-wrap:wrap}.native-locale-content .story-block p{color:inherit}@media(max-width:600px){.native-locale-content{padding-top:26px}.native-locale-content p{font-size:17px}.hero h1{font-size:clamp(30px,8vw,46px)}.native-locale-content h2{font-size:25px}}`;}
