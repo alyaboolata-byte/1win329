@@ -1,5 +1,5 @@
 {
-  "buildCommand": "node build.mjs && node extend-build.mjs && python3 .indexnow/prepare.py dist",
+  "buildCommand": "node build.mjs && node extend-build.mjs && node repair-locales.mjs dist && python3 .indexnow/prepare.py dist",
   "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": true,
