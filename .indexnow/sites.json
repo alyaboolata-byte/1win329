@@ -1,0 +1,15 @@
+{
+  "project": "1win329",
+  "sites": [
+    {
+      "host": "1win329.ru",
+      "projectId": "prj_eC83C31EDfhOcDmKzN5a7sS70lqF",
+      "key": "58ead5596ddf95c468005924e1bfb3ac",
+      "keyLocation": "https://1win329.ru/58ead5596ddf95c468005924e1bfb3ac.txt",
+      "markerUrl": "https://1win329.ru/indexnow-deployment.json",
+      "fallbackUrls": [
+        "https://1win329.ru/"
+      ]
+    }
+  ]
+}
