@@ -10,7 +10,7 @@ if(!origin)throw Error('Missing native canonical');
 const host=new URL(origin).hostname;
 const kind=host==='1win.ink'?'ink':host==='xn--1-dtbsu.net'?'vin':host==='1win329.ru'?'329':host==='betano.su'?'betano':'parimatch';
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-const decode=s=>s.replaceAll('&amp;','&').replaceAll('&quot;','"').replaceAll('&#39;',"'").replaceAll('&lt;','<').replaceAll('&gt;','>');
+const decode=s=>{let previous;do{previous=s;s=s.replaceAll('&amp;','&').replaceAll('&quot;','"').replaceAll('&#39;',"'").replaceAll('&lt;','<').replaceAll('&gt;','>');}while(s!==previous);return s;};
 const strip=s=>decode(s.replace(/<[^>]*>/g,'')).trim();
 function element(html,pattern){
  const m=pattern.exec(html);if(!m)return '';
@@ -45,11 +45,14 @@ function translate(fragment,t,code,current){
   const value=strip(content).replace(/^1win\s+/,'');
   if(names[value]||Object.values(names).includes(value))return full;
   const parsed=new URL(decode(href),origin),last=parsed.hash?parsed.hash.slice(1):parsed.pathname.split('/').filter(Boolean).at(-1)||'/';
-  const key=words[value]||routeKeys[last];
-  if(!key)return full;
+  const key=words[value]||(parsed.origin===origin?routeKeys[last]:null);
+  if(value==='Казахстан'||value==='Таджикистан')return full.replace(content,value==='Казахстан'?(code==='cs'?'Kazachstán':'Kazakhstan'):(code==='cs'?'Tádžikistán':'Tajikistan'));
+  if(!key)return parsed.origin===origin&&parsed.hash?full.replace(/href="[^"]+"/,'href="'+current+'#content"'):full;
   let next=href;
   if(parsed.origin===origin&&!parsed.hash){const p=parsed.pathname==='/'?'':parsed.pathname.replace(/^\//,'');const localized=path.join(out,code,p,'index.html');if(fs.existsSync(localized))next='/'+code+'/'+p;else next=current+(key==='home'?'':'#content');}
   if(parsed.hash&&parsed.origin===origin)next=current+'#content';
+  if(parsed.origin===origin&&next===current+'#content'){const group=key==='bonus'||key==='payments'||key==='withdraw'||key==='deposit'?2:key==='sport'||key==='casino'||key==='football'||key==='basketball'||key==='games'||key==='app'||key==='markets'?1:0;next=current+'#locale-topic-'+group;}
+  if(parsed.origin===origin&&kind==='ink'&&code==='cs'&&parsed.hash){const slug={app:'prilozhenie',about:'obzor',sport:'football',casino:'obzor'}[key];if(slug&&fs.existsSync(path.join(out,'cs',slug,'index.html')))next='/cs/'+slug+'/';}
   return '<a'+attrs.replace(/\bhref="[^"]+"/,'href="'+esc(next)+'"')+'>'+esc(t[key])+'</a>';
  });
  html=html.replace(/>([^<>]+)</g,(full,value)=>{const s=strip(value),key=words[s];if(key)return '>'+esc(t[key])+'<';if(/[А-Яа-яЁё]/.test(s)&&s!=='Русский'&&s!=='Українська'&&s!=='Қазақша'&&s!=='Тоҷикӣ')return '>'+esc(s.startsWith('©')?'© '+new Date().getFullYear()+' '+host:s.includes('18+')||/Азарт|риско/.test(s)?t.notice:'')+'<';return full;});
@@ -67,12 +70,16 @@ for(const file of targets){
  const content=element(old,/<article\b[^>]*>/)||[...main.matchAll(/<section\b[^>]*>[\s\S]*?<\/section>/g)].map(m=>m[0]).join('');
  if(!title||!lead||!content)throw Error('Incomplete translated page '+file);
  const canonical=old.match(/<link\b[^>]*rel="canonical"[^>]*href="([^"]+)"/)?.[1];
- const family=[...old.matchAll(/<link\b[^>]*rel="alternate"[^>]*>/g)].map(m=>{const a=m[0];return [a.match(/hreflang="([^"]+)"/)?.[1],a.match(/href="([^"]+)"/)?.[1]];}).filter(([c,u])=>c&&c!=='x-default'&&u);
+ let family=[...old.matchAll(/<link\b[^>]*rel="alternate"[^>]*>/g)].map(m=>{const a=m[0];return [a.match(/hreflang="([^"]+)"/)?.[1],a.match(/href="([^"]+)"/)?.[1]];}).filter(([c,u])=>c&&c!=='x-default'&&u);
+ family=[...new Map(family.map(pair=>[decode(pair[1]),pair])).values()];
  const links=family.map(([c,u])=>'<a href="'+esc(decode(u))+'" lang="'+c+'" hreflang="'+c+'"'+(c===code?' aria-current="page"':'')+'>'+esc(names[c.split('-')[0]]||c)+'</a>').join('');
  let header=translate(nativeHeader,t,code,current);
+ const existingPicker=element(header,/<details\b[^>]*class="seo-language-picker"[^>]*>/);
+ if(existingPicker){const list=element(existingPicker,/<nav\b[^>]*>/);let picker=existingPicker.replace(list,inner(list,links)).replace(/<summary\b[^>]*>[\s\S]*?<\/summary>/,'<summary aria-label="'+esc(t.languages)+'">'+code.toUpperCase()+' <span aria-hidden="true">⌄</span></summary>');header=header.replace(existingPicker,picker);}
  const panel=element(header,/<div\b[^>]*class="(?:language-list|drop-grid|language-panel)"[^>]*>/);
  if(panel){header=header.replace(panel,inner(panel,links));const details=element(header,/<details\b[^>]*class="[^"]*(?:language|langs)[^"]*"[^>]*>/);if(details)header=header.replace(details,details.replace(/<summary\b[^>]*>[\s\S]*?<\/summary>/,'<summary aria-label="'+esc(t.languages)+'">'+code.toUpperCase()+' <span aria-hidden="true">⌄</span></summary>'));}
- else {const langs=element(header,/<div\b[^>]*class="langs"[^>]*>/);const picker='<details class="native-locale-picker"><summary>'+code.toUpperCase()+' <span aria-hidden="true">⌄</span></summary><div>'+links+'</div></details>';header=langs?header.replace(langs,picker):header.includes('<button class="burger"')?header.replace('<button class="burger"',picker+'<button class="burger"'):header.replace('</header>',picker+'</header>');}
+ else if(!existingPicker){const langs=element(header,/<div\b[^>]*class="langs"[^>]*>/);const picker='<details class="native-locale-picker"><summary>'+code.toUpperCase()+' <span aria-hidden="true">⌄</span></summary><div>'+links+'</div></details>';header=langs?header.replace(langs,picker):header.includes('<button class="burger"')?header.replace('<button class="burger"',picker+'<button class="burger"'):header.replace('</header>',picker+'</header>');}
+ header=header.replaceAll('>'+esc(t.faq)+'</a>','>FAQ</a>');
  let footer=translate(nativeFooter,t,code,current);
  const footerLang=element(footer,/<nav\b[^>]*class="(?:footer-languages|footer-langs)"[^>]*>/)||element(footer,/<div\b[^>]*class="footer-langs"[^>]*>/);
  if(footerLang)footer=footer.replace(footerLang,inner(footerLang,links));
@@ -87,7 +94,8 @@ for(const file of targets){
  else if(kind==='betano'){const box=element(hero,/<div\b[^>]*class="hero-copy"[^>]*>/);hero=hero.replace(box,inner(box,copy));hero=translate(hero,t,code,current);}
  else if(kind==='parimatch'){const box=element(hero,/<div\b[^>]*class="hero-copy"[^>]*>/);if(box)hero=hero.replace(box,inner(box,copy));else {const wrap=element(hero,/<div\b[^>]*class="wrap[^\"]*"[^>]*>/);hero=hero.replace(wrap,inner(wrap,copy));}}
  else hero=inner(hero,'<div class="wrap">'+copy+'</div>');
- const article=content.startsWith('<article')?content.replace(/^<article[^>]*>/,'').replace(/<\/article>$/,''):content;
+ let article=content.startsWith('<article')?content.replace(/^<article[^>]*>/,'').replace(/<\/article>$/,''):content;
+ let topicIndex=0;article=article.replace(/<section\b([^>]*)>/g,(full,attrs)=>'<section'+attrs.replace(/\s+id="[^"]*"/,'')+' id="locale-topic-'+(topicIndex++)+'">');
  const bodyClass=root.match(/<body\b([^>]*)>/)?.[1]||'';
  let head=old.match(/<head>([\s\S]*?)<\/head>/)?.[1]||'';
  head=head.replace(/<style\b[^>]*>[\s\S]*?<\/style>/g,'').replace(/<link\b(?=[^>]*rel="stylesheet")[^>]*>/g,'').replace(/<meta\b[^>]*name="localized-home-generator"[^>]*>/g,'');
@@ -108,7 +116,12 @@ for(const file of targets){
   bonus=bonus.replace('href="/bonusy/"','href="'+(fs.existsSync(path.join(out,code,'bonusy/index.html'))?'/'+code+'/bonusy/':current+'#content')+'"');
  }
  const mainOut=kind==='ink'?'<main id="main" class="wrap">'+hero+bonus+'<article id="content" class="native-locale-content">'+article+'</article></main>':'<main id="main">'+hero+'<div class="'+(kind==='vin'?'shell':'wrap')+'"><article id="content" class="native-locale-content art">'+article+'</article></div></main>';
- const html='<!doctype html><html lang="'+code+'"><head>'+head+'</head><body'+bodyClass+'>'+prefix+header+mainOut+footer+scripts+'</body></html>';
+ let html='<!doctype html><html lang="'+code+'"><head>'+head+'</head><body'+bodyClass+'>'+prefix+header+mainOut+footer+scripts+'</body></html>';
+ html=html.replace(/alt="[^"]*[А-Яа-я][^"]*"/g,'alt="'+(kind==='parimatch'?'Parimatch':kind==='betano'?'Betano':'1win')+'"');
+ html=html.replace(/href="([^"]+)"/g,(full,href)=>'href="'+esc(decode(href))+'"').replace(/(<span class="age-badge">18\+<\/span>)18\+\.\s*/g,'$1');
+ const definedIds=new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]));
+ html=html.replace(/alt="[^"]*[А-Яа-я][^"]*"/g,'alt="'+(kind==='parimatch'?'Parimatch':kind==='betano'?'Betano':'1win')+'"');
+ html=html.replace(/href="([^"]*#)([^"]+)"/g,(full,start,id)=>definedIds.has(id)||!start.startsWith(current+'#')?full:'href="'+current+'#content"');
  if(!html.includes('href="'+canonical+'"')||(html.match(/<h1\b/g)||[]).length!==1||html.includes('/czech.css')||html.includes('locale-page'))throw Error('Layout invariant failed '+file);
  fs.writeFileSync(file,html);count++;
 }
@@ -116,5 +129,5 @@ for(const file of targets){
 for(const file of allFiles){let html=fs.readFileSync(file,'utf8');const bar=element(html,/<nav\b[^>]*class="locale-extra"[^>]*>/);if(bar){const old=bar;html=html.replace(old,'');const links=old.replace(/^<nav[^>]*>/,'').replace(/<\/nav>$/,'');const panel=element(html,/<div\b[^>]*class="(?:language-list|drop-grid|language-panel)"[^>]*>/);if(panel){const additions=[...links.matchAll(/<a\b[^>]*>[\s\S]*?<\/a>/g)].map(m=>m[0]).filter(a=>!panel.includes(a.match(/href="([^"]+)"/)?.[1]||' ')).join('');html=html.replace(panel,inner(panel,panel.replace(/^<div[^>]*>/,'').replace(/<\/div>$/,'')+additions));}else if(!targets.includes(file)){const header=element(html,/<header\b[^>]*>/);html=html.replace(header,header.replace('</header>','<details class="native-locale-picker"><summary>RU ⌄</summary><div>'+links+'</div></details></header>'));html=html.replace('</head>','<style>'+pickerCss+'</style></head>');}fs.writeFileSync(file,html);}}
 console.log('Native locale layouts restored: '+count+' on '+host);
 
-function css(kind){return pickerCss+`.native-locale-content{max-width:100%;padding:40px 0 60px}.native-locale-content section{padding:24px 0;border-bottom:1px solid ${kind==='vin'?'#375372':'#94a3b844'}}.native-locale-content h2{font-size:clamp(24px,3vw,34px);line-height:1.25;margin:0 0 20px}.native-locale-content p{font-size:18px;line-height:1.75;max-width:880px;margin:0 0 18px}.native-locale-content details{padding:16px 0}.native-locale-content summary{cursor:pointer;font-weight:700}html{scroll-padding-top:110px}body{overflow-wrap:break-word}.language-list,.drop-grid,.language-panel{max-height:min(70dvh,560px);overflow:auto;overscroll-behavior:contain;z-index:100}.hero h1{overflow-wrap:anywhere}.hero .hero-cta,.hero .hero-actions,.hero .actions{flex-wrap:wrap}.native-locale-content .story-block p{color:inherit}@media(max-width:600px){.native-locale-content{padding-top:26px}.native-locale-content p{font-size:17px}.hero h1{font-size:clamp(30px,8vw,46px)}.native-locale-content h2{font-size:25px}}`;}
+function css(kind){return pickerCss+(kind==='329'?'.hdr-in .nav{flex-wrap:nowrap}.hdr-in .nav a{white-space:nowrap}.hdr-in .nav{font-size:14px}@media(min-width:901px) and (max-width:1350px){.hdr-grab{display:none!important}}':'')+`.native-locale-content{max-width:100%;padding:40px 0 60px}.native-locale-content section{padding:24px 0;border-bottom:1px solid ${kind==='vin'?'#375372':'#94a3b844'}}.native-locale-content h2{font-size:clamp(24px,3vw,34px);line-height:1.25;margin:0 0 20px}.native-locale-content p{font-size:18px;line-height:1.75;max-width:880px;margin:0 0 18px}.native-locale-content details{padding:16px 0}.native-locale-content summary{cursor:pointer;font-weight:700}html{scroll-padding-top:110px}body{overflow-wrap:break-word}.language-list,.drop-grid,.language-panel{max-height:min(70dvh,560px);overflow:auto;overscroll-behavior:contain;z-index:100}.hero h1{overflow-wrap:anywhere}.hero .hero-cta,.hero .hero-actions,.hero .actions{flex-wrap:wrap}.native-locale-content .story-block p{color:inherit}@media(max-width:600px){.native-locale-content{padding-top:26px}.native-locale-content p{font-size:17px}.hero h1{font-size:clamp(30px,8vw,46px)}.native-locale-content h2{font-size:25px}}`;}
 
