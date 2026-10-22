@@ -27,8 +27,8 @@ for url in urls:
    if local.endswith('/'):dest/='index.html'
    if not dest.exists():errors.append([p,'missing',v])
  if 'class="logo"' not in h or '/img/1win-logo.png' not in h:errors.append([p,'logo'])
- for x in ['Главная','Азартные игры связаны с риском','независимый информационный','Мы не принимаем ставки','18+']:
-  if x in h: errors.append([p,'unremoved disclaimer',x])
+ for x in ['Главная','Азартные игры связаны с риском','независимый информационный','Мы не принимаем ставки','18+','ответственная игра','совершеннолетних','справочный характер','игра доступна только с 18 лет']:
+  if x.casefold() in h.casefold(): errors.append([p,'unremoved disclaimer',x])
  if lang not in ['ru','uk','kk','tg']:
   visible=' '.join(a.text)
   # Language names deliberately include Cyrillic; test article rather than the picker.
