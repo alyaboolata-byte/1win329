@@ -39,21 +39,21 @@ ${site.verification.map(([n,c]) => `<meta name="${n}" content="${c}">`).join("")
 ${site.metrika ? `<script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(${site.metrika},"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});</script><noscript><div><img src="https://mc.yandex.ru/watch/${site.metrika}" style="position:absolute;left:-9999px" alt=""></div></noscript>` : ""}
 </head><body>
 <a class="skip" href="#main">К содержанию</a>
-<header class="hdr"><div class="wrap hdr-in"><a class="logo" href="/">${esc(site.logo[0])}<span>${esc(site.logo[1])}</span></a>
+<header class="hdr"><div class="wrap hdr-in"><a class="logo" href="/"><img src="/img/1win-logo.png" width="112" height="58" alt="1win"></a>
 <nav class="nav" id="nav" aria-label="Главное меню">${nav}</nav>
 <div class="hdr-cta"><a class="hdr-grab" href="${site.aff}" rel="nofollow sponsored noopener" target="_blank"><img src="/img/grab-bonus.png" alt="Grab your bonus — 1win" height="40"></a><a class="btn btn-ghost" href="/vhod/">Вход</a><a class="btn btn-main" href="/registraciya/">Регистрация</a></div>
 <button class="burger" aria-label="Меню" onclick="document.getElementById('nav').classList.toggle('open')">☰</button></div></header>
 <main id="main">
-<section class="hero"><div class="wrap"><p class="crumbs"><a href="/">Главная</a>${slug==="/"?"":` <span>›</span> ${esc(h1)}`}</p>
-<span class="badge">18+</span><h1>${esc(h1)}</h1><p class="lead">${esc(lead)}</p>
+<section class="hero"><div class="wrap">
+<h1>${esc(h1)}</h1><p class="lead">${esc(lead)}</p>
 <div class="hero-cta"><a class="btn btn-main btn-lg" href="https://r1wlulu.life/?p=7csvm" rel="nofollow sponsored noopener" target="_blank">${esc(site.ctaText)}</a><a class="btn btn-ghost btn-lg" href="/${site.heroAlt[0]}/">${esc(site.heroAlt[1])}</a></div>
-<p class="rg">Азартные игры связаны с риском. Играйте ответственно.</p></div></section>
+</div></section>
 <div class="wrap grid"><article class="art">${articleBanner(slug)}${verdictBlock(verdict)}${hero ? promoBlock() : ""}${body}</article>
 <aside class="side"><div class="card"><strong>Разделы</strong>${site.side.map(([p,t]) => `<a href="/${p}/">${esc(t)}</a>`).join("")}</div>
 <div class="card promo"><strong>${esc(site.brandName)}</strong><p>${esc(site.sideText)}</p><a class="btn btn-main" href="https://r1wlulu.life/?p=7csvm" rel="nofollow sponsored noopener" target="_blank">Регистрация</a></div><div class="card"><!-- xlink --><strong>Другие букмекеры</strong><a href="https://westbet.ru/" rel="noopener">1xBet — обзор и зеркало</a><a href="https://casinoblog.ru/" rel="noopener">1win — казино и ставки</a><a href="https://stavkacity.ru/" rel="noopener">Прогнозы на спорт</a></div></aside></div>
 </main>
 ${bottomSupport()}<footer class="ftr"><div class="wrap"><nav class="ftr-nav">${footNav}</nav>
-<p class="ftr-note">${esc(site.footer)}</p><p class="ftr-copy">© ${new Date().getFullYear()} ${esc(site.domain)} · 18+</p></div></footer>
+<p class="ftr-copy">© ${new Date().getFullYear()} ${esc(site.domain)}</p></div></footer>
 <script>document.addEventListener('click',function(e){var a=e.target.closest('a[rel~="sponsored"]');if(!a||typeof ym!=='function')return;ym(${site.metrika||0},'reachGoal','cta_click',{page:location.pathname});});</script>
 </body></html>`;
 }
@@ -102,3 +102,4 @@ await cp(join(root, "favicon.svg"), join(out, "favicon.svg"));
 await cp(join(root, "img"), join(out, "img"), { recursive: true });
 await cp(join(root, "58ead5596ddf95c468005924e1bfb3ac.txt"), join(out, "58ead5596ddf95c468005924e1bfb3ac.txt"));
 console.log(`Built ${urls.length} pages → dist/`);
+

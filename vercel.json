@@ -1,5 +1,5 @@
 {
-  "buildCommand": "node build.mjs && node extend-build.mjs && node repair-locales.mjs dist && python3 .indexnow/prepare.py dist",
+  "buildCommand": "node build.mjs && node localize.mjs && python3 .indexnow/prepare.py dist",
   "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": true,
@@ -25,6 +25,48 @@
           "value": "strict-origin-when-cross-origin"
         }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/ru",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/:path+",
+      "destination": "/:path+",
+      "permanent": true
+    },
+    {
+      "source": "/ro",
+      "destination": "/ro-MD/",
+      "permanent": true
+    },
+    {
+      "source": "/ro/:path+",
+      "destination": "/ro-MD/:path+",
+      "permanent": true
+    },
+    {
+      "source": "/el",
+      "destination": "/en/",
+      "permanent": true
+    },
+    {
+      "source": "/el/:path+",
+      "destination": "/en/:path+",
+      "permanent": true
+    },
+    {
+      "source": "/cs",
+      "destination": "/en/",
+      "permanent": true
+    },
+    {
+      "source": "/cs/:path+",
+      "destination": "/en/:path+",
+      "permanent": true
     }
   ]
 }
