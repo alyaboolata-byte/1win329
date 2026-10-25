@@ -34,7 +34,7 @@ function banner(c,t){
 }
 function render(c,slug,t){
  const idx=slugs.indexOf(slug),home=slug==='/',special=primary.indexOf(slug);
- const title=home?t.title:idx>=0?`${t.topics[idx][0]} | 1win`:`${t.ui[special]} | 1win329.ru`;
+ const title=(home?t.title:idx>=0?`${t.topics[idx][0]} | 1win`:`${t.ui[special]} | 1win329.ru`)+` | ${names[c]}`;
  const description=home?t.lead:idx>=0?t.topics[idx][1]:slug==='kontakty'?t.contact:slug==='o-proekte'?t.about:t.faq.map(([q])=>q).join(' ');
  const lead=home?t.lead:idx>=0?t.topics[idx][1]:slug==='kontakty'?t.contact:slug==='o-proekte'?t.about:t.lead;
  let body='';
