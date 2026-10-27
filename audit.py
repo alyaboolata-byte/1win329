@@ -2,7 +2,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit,unquote
 import xml.etree.ElementTree as ET,json,re
-root=Path('dist'); errors=[]; counts={}; expected={'ru','pl','en','pt','uk','hi','uz','kk','tg','de','it','es','tr','az','hy','ro-MD','fr'}
+root=Path('dist'); errors=[]; counts={}; expected={'ru','pl','en','pt-BR','uk','hi','uz','kk','tg','de','it','es','tr','az','hy','ro-MD','fr'}
 class Page(HTMLParser):
  def __init__(self):super().__init__();self.tags=[];self.text=[]
  def handle_starttag(self,tag,attrs):self.tags.append((tag,dict(attrs)))
@@ -35,3 +35,4 @@ for url in urls:
   article=re.search(r'<article[^>]*>([\s\S]*?)</article>',h).group(1)
   if re.search(r'[А-Яа-яЁё]',article): errors.append([p,'Russian in article'])
 result={'pages':len(urls),'languages':counts,'errors':errors};Path('audit-result.json').write_text(json.dumps(result,ensure_ascii=False,indent=2));print(json.dumps(result,ensure_ascii=False));assert not errors
+

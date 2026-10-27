@@ -48,9 +48,9 @@ ${site.metrika ? `<script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a
 <h1>${esc(h1)}</h1><p class="lead">${esc(lead)}</p>
 <div class="hero-cta"><a class="btn btn-main btn-lg" href="https://r1wlulu.life/?p=7csvm" rel="nofollow sponsored noopener" target="_blank">${esc(site.ctaText)}</a><a class="btn btn-ghost btn-lg" href="/${site.heroAlt[0]}/">${esc(site.heroAlt[1])}</a></div>
 </div></section>
-<div class="wrap grid"><article class="art">${articleBanner(slug)}${verdictBlock(verdict)}${hero ? promoBlock() : ""}${body}</article>
+<div class="wrap grid"><article class="art">${articleBanner(slug)}${verdictBlock(verdict)}${body}</article>
 <aside class="side"><div class="card"><strong>Разделы</strong>${site.side.map(([p,t]) => `<a href="/${p}/">${esc(t)}</a>`).join("")}</div>
-<div class="card promo"><strong>${esc(site.brandName)}</strong><p>${esc(site.sideText)}</p><a class="btn btn-main" href="https://r1wlulu.life/?p=7csvm" rel="nofollow sponsored noopener" target="_blank">Регистрация</a></div><div class="card"><!-- xlink --><strong>Другие букмекеры</strong><a href="https://westbet.ru/" rel="noopener">1xBet — обзор и зеркало</a><a href="https://casinoblog.ru/" rel="noopener">1win — казино и ставки</a><a href="https://stavkacity.ru/" rel="noopener">Прогнозы на спорт</a></div></aside></div>
+<div class="card promo"><strong>${esc(site.brandName)}</strong><p>${esc(site.sideText)}</p><a class="btn btn-main" href="https://r1wlulu.life/?p=7csvm" rel="nofollow sponsored noopener" target="_blank">Регистрация</a></div></aside></div>
 </main>
 ${bottomSupport()}<footer class="ftr"><div class="wrap"><nav class="ftr-nav">${footNav}</nav>
 <p class="ftr-copy">© ${new Date().getFullYear()} ${esc(site.domain)}</p></div></footer>
@@ -68,13 +68,13 @@ const promoBlock = () => {
 const bottomSupport = () => `<section class="bottom-support"><div class="bs-card"><div class="bs-text"><div class="bs-title">Поддержка <span class="bs-pill">24/7</span></div><p>Напишите нам, если остались вопросы</p></div><img class="bs-agent" src="/img/support-agent.png" alt="Консультант поддержки 1win" width="190" height="290" loading="lazy"><a class="bs-btn" href="https://r1wlulu.life/?p=7csvm" rel="nofollow sponsored noopener" target="_blank">Написать в поддержку</a></div></section>`;
 // тематические баннеры для статей — по слагу страницы
 const pageBanner = {
-  registraciya: ["bonus-100.png", "+100% на первый депозит 1win"],
-  bonus: ["bonus-600.webp", "Бонус до 600% на первые четыре депозита 1win"],
+  registraciya: ["bonus-500-ru.svg", "Бонус 1win +500% на первый депозит, промокод GETMY500"],
+  bonus: ["bonus-500-ru.svg", "Бонус 1win +500% на первый депозит, промокод GETMY500"],
   casino: ["cashback-30.webp", "Кешбэк до 30% в казино 1win"],
   zerkalo: ["bonus-gift.webp", "1 доступный бонус 1win"],
   vhod: ["bonus-gift.webp", "1 доступный бонус 1win"],
-  sport: ["bonus-orange.png", "+100% на первый депозит 1win"],
-  skachat: ["bonus-orange.png", "+100% на первый депозит 1win"],
+  sport: ["bonus-500-ru.svg", "Бонус 1win +500% на первый депозит, промокод GETMY500"],
+  skachat: ["bonus-500-ru.svg", "Бонус 1win +500% на первый депозит, промокод GETMY500"],
 };
 const articleBanner = slug => pageBanner[slug] ? `<a class="banner art-banner" href="${site.aff}" rel="nofollow sponsored noopener" target="_blank"><img src="/img/${pageBanner[slug][0]}" alt="${esc(pageBanner[slug][1])}" loading="lazy"></a>` : "";
 const bonusCard = () => `${site.heroBanner ? `<a class="banner banner-hero" href="${site.aff}" rel="nofollow sponsored noopener" target="_blank"><img src="${site.heroBanner.src}" alt="${esc(site.heroBanner.alt)}" width="1034" height="394"></a>` : ""}<div class="bonus"><div><span class="eyebrow">Приветственное предложение</span><strong>${esc(site.bonusHeadline)}</strong><p>${esc(site.bonusNote)}</p></div><a class="btn btn-main" href="https://r1wlulu.life/?p=7csvm" rel="nofollow sponsored noopener" target="_blank">${esc(site.ctaText)}</a></div>`;
@@ -102,4 +102,5 @@ await cp(join(root, "favicon.svg"), join(out, "favicon.svg"));
 await cp(join(root, "img"), join(out, "img"), { recursive: true });
 await cp(join(root, "58ead5596ddf95c468005924e1bfb3ac.txt"), join(out, "58ead5596ddf95c468005924e1bfb3ac.txt"));
 console.log(`Built ${urls.length} pages → dist/`);
+
 

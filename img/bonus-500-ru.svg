@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500" role="img" aria-labelledby="title desc">
+  <title id="title">Бонус 1win +500% на первый депозит</title>
+  <desc id="desc">Промокод GETMY500</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#07142f"/><stop offset="0.55" stop-color="#123d99"/><stop offset="1" stop-color="#00a6ff"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#8fe1ff" stop-opacity=".8"/><stop offset="1" stop-color="#8fe1ff" stop-opacity="0"/></radialGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#00102d" flood-opacity=".55"/></filter>
+  </defs>
+  <rect width="1200" height="500" rx="34" fill="url(#bg)"/>
+  <circle cx="1040" cy="100" r="280" fill="url(#glow)" opacity=".5"/>
+  <circle cx="1090" cy="430" r="250" fill="#061d55" opacity=".45"/>
+  <g opacity=".55" fill="none" stroke="#9edfff" stroke-width="2"><circle cx="970" cy="120" r="48"/><circle cx="1085" cy="250" r="70"/><circle cx="915" cy="390" r="34"/></g>
+  <text x="74" y="90" fill="#9edfff" font-family="Arial,DejaVu Sans,sans-serif" font-size="30" font-weight="700" letter-spacing="2">1WIN · ПРИВЕТСТВЕННЫЙ БОНУС</text>
+  <text x="70" y="254" fill="#ffffff" font-family="Arial,DejaVu Sans,sans-serif" font-size="142" font-weight="900" filter="url(#shadow)">+500%</text>
+  <text x="76" y="316" fill="#ffffff" font-family="Arial,DejaVu Sans,sans-serif" font-size="38" font-weight="700">на первый депозит</text>
+  <rect x="72" y="360" width="500" height="80" rx="22" fill="#ffe83a"/>
+  <text x="105" y="413" fill="#07142f" font-family="Arial,DejaVu Sans,sans-serif" font-size="37" font-weight="900">GETMY500</text>
+  <text x="735" y="305" fill="#ffffff" font-family="Arial,DejaVu Sans,sans-serif" font-size="52" font-weight="800">Открыть 1win</text>
+  <text x="740" y="354" fill="#d8edff" font-family="Arial,DejaVu Sans,sans-serif" font-size="25">Регистрация · бонус · один аккаунт</text>
+</svg>

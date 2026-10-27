@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500" role="img" aria-labelledby="title desc">
+  <title id="title">Bônus 1win de +500% no primeiro depósito</title>
+  <desc id="desc">Código promocional GETMY500</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#06152f"/><stop offset="0.54" stop-color="#0d478d"/><stop offset="1" stop-color="#00a77b"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#b8ffe9" stop-opacity=".75"/><stop offset="1" stop-color="#b8ffe9" stop-opacity="0"/></radialGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#001c27" flood-opacity=".58"/></filter>
+  </defs>
+  <rect width="1200" height="500" rx="34" fill="url(#bg)"/>
+  <circle cx="1040" cy="95" r="280" fill="url(#glow)" opacity=".48"/>
+  <path d="M874 55l105 0 0 390-105 0z" fill="#ffdf00" opacity=".08"/><path d="M1000 55l105 0 0 390-105 0z" fill="#009c3b" opacity=".12"/>
+  <text x="74" y="90" fill="#b8ffe9" font-family="Arial,DejaVu Sans,sans-serif" font-size="30" font-weight="700" letter-spacing="2">1WIN BRASIL · BÔNUS DE BOAS-VINDAS</text>
+  <text x="70" y="254" fill="#ffffff" font-family="Arial,DejaVu Sans,sans-serif" font-size="142" font-weight="900" filter="url(#shadow)">+500%</text>
+  <text x="76" y="316" fill="#ffffff" font-family="Arial,DejaVu Sans,sans-serif" font-size="38" font-weight="700">no primeiro depósito</text>
+  <rect x="72" y="360" width="500" height="80" rx="22" fill="#ffdf00"/>
+  <text x="105" y="413" fill="#07142f" font-family="Arial,DejaVu Sans,sans-serif" font-size="37" font-weight="900">GETMY500</text>
+  <text x="745" y="305" fill="#ffffff" font-family="Arial,DejaVu Sans,sans-serif" font-size="52" font-weight="800">Abrir 1win</text>
+  <text x="750" y="354" fill="#dcfff5" font-family="Arial,DejaVu Sans,sans-serif" font-size="25">Cadastro · bônus · uma conta</text>
+</svg>

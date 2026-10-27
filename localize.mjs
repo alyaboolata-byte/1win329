@@ -5,7 +5,10 @@ import {names,slugs,locales} from './locales.mjs';
 import extra from './locales-extra.mjs';
 import asia from './locales-asia.mjs';
 import final from './locales-final.mjs';
+import ptBR from './pt-br.mjs';
 Object.assign(locales,extra,asia,final);
+locales.pt=ptBR;
+names.pt='Português (Brasil)';
 const out='dist',origin=site.origin,all=Object.keys(names);
 if(all.length!==17||Object.keys(locales).length!==16)throw Error('Expected 17 languages');
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
@@ -16,15 +19,17 @@ const verifications=site.verification.map(([n,c])=>`<meta name="${n}" content="$
 const primary=[...slugs,'faq','kontakty','o-proekte'];
 const urls=[];
 const ru={ui:['Вход','Зеркало','Регистрация','Скачать','Казино','Спорт','Бонусы','Пополнение и вывод','Вопросы и ответы','Контакты','О сайте','Подробнее','Разделы','Языки','Открыть 1win','Поддержка','С чего начать','Связанные страницы','К содержанию','Меню']};
-const alts=slug=>all.map(c=>`<link rel="alternate" hreflang="${c}" href="${origin+href(c,slug)}">`).join('')+`<link rel="alternate" hreflang="x-default" href="${origin+href('en',slug)}">`;
-const picker=(c,slug,t)=>`<details class="site-language-picker"><summary aria-label="${esc(t.ui[13])}">${c.toUpperCase()} <span aria-hidden="true">⌄</span></summary><nav aria-label="${esc(t.ui[13])}">${all.map(l=>`<a href="${href(l,slug)}" lang="${l}" hreflang="${l}"${l===c?' aria-current="page"':''}>${esc(names[l])}</a>`).join('')}</nav></details>`;
+const languageTag=c=>c==='pt'?'pt-BR':c;
+const ogLocale=c=>c==='pt'?'pt_BR':c==='ro-MD'?'ro_MD':c;
+const alts=slug=>all.map(c=>`<link rel="alternate" hreflang="${languageTag(c)}" href="${origin+href(c,slug)}">`).join('')+`<link rel="alternate" hreflang="x-default" href="${origin+href('en',slug)}">`;
+const picker=(c,slug,t)=>`<details class="site-language-picker"><summary aria-label="${esc(t.ui[13])}">${c==='pt'?'BR':c.toUpperCase()} <span aria-hidden="true">⌄</span></summary><nav aria-label="${esc(t.ui[13])}">${all.map(l=>`<a href="${href(l,slug)}" lang="${languageTag(l)}" hreflang="${languageTag(l)}"${l===c?' aria-current="page"':''}>${esc(names[l])}</a>`).join('')}</nav></details>`;
 const logo=c=>`<a class="logo" href="${href(c)}" aria-label="1win"><img src="/img/1win-logo.png" width="112" height="58" alt="1win"></a>`;
 const link=(c,i,t)=>`<a href="${href(c,primary[i])}">${esc(t.ui[i])}</a>`;
 const cta=(t,cls='btn btn-main')=>`<a class="${cls}" href="${site.aff}" rel="nofollow sponsored noopener" target="_blank">${esc(t.ui[2])}</a>`;
 function header(c,slug,t){return `<header class="hdr"><div class="wrap hdr-in">${logo(c)}<nav class="nav" id="nav" aria-label="${esc(t.ui[19])}">${[0,1,3,4,5,6].map(i=>link(c,i,t)).join('')}</nav><div class="hdr-cta">${picker(c,slug,t)}${cta(t)}</div><button class="burger" type="button" aria-label="${esc(t.ui[19])}" aria-controls="nav" aria-expanded="false" onclick="var n=document.getElementById('nav');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))"><span aria-hidden="true">☰</span></button></div></header>`;}
 const footer=(c,t)=>`<footer class="ftr"><div class="wrap"><nav class="ftr-nav">${primary.map((_,i)=>link(c,i,t)).join('')}</nav><p class="ftr-copy">© 2026 1win329.ru</p></div></footer>`;
 const faq=t=>`<h2>${esc(t.ui[8])}</h2>${t.faq.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}`;
-const block=(c,t,i,full=false)=>`<section class="topic-section" id="topic-${slugs[i]}"><h2>${esc(t.topics[i][0])}</h2><p>${esc(t.topics[i][1])}</p><p>${esc(t.topics[i][2])}</p>${full?'':`<a class="topic-read" href="${href(c,slugs[i])}">${esc(t.ui[11])} →</a>`}</section>`;
+const block=(c,t,i,full=false)=>`<section class="topic-section" id="topic-${slugs[i]}"><h2>${esc(t.topics[i][0])}</h2>${t.topics[i].slice(1).map(p=>`<p>${esc(p)}</p>`).join('')}${full?'':`<a class="topic-read" href="${href(c,slugs[i])}">${esc(t.ui[11])} →</a>`}</section>`;
 const side=(c,t)=>`<aside class="side"><div class="card"><strong>${esc(t.ui[12])}</strong>${primary.map((_,i)=>link(c,i,t)).join('')}</div><div class="card promo"><strong>1win</strong>${cta(t)}</div></aside>`;
 const previewLogo=fs.readFileSync('img/1win-logo.png').toString('base64');
 fs.mkdirSync(path.join(out,'img','locales'),{recursive:true});
@@ -34,31 +39,34 @@ function banner(c,t){
 }
 function render(c,slug,t){
  const idx=slugs.indexOf(slug),home=slug==='/',special=primary.indexOf(slug);
- const title=(home?t.title:idx>=0?`${t.topics[idx][0]} | 1win`:`${t.ui[special]} | 1win329.ru`)+` | ${names[c]}`;
- const description=home?t.lead:idx>=0?t.topics[idx][1]:slug==='kontakty'?t.contact:slug==='o-proekte'?t.about:t.faq.map(([q])=>q).join(' ');
+ const pageH1=home?t.title:idx>=0?(t.h1s?.[idx]||t.topics[idx][0]):t.ui[special];
+ const title=home?(t.seoHomeTitle||`${t.title} | ${names[c]}`):idx>=0?(t.seoTitles?.[idx]||`${t.topics[idx][0]} | 1win | ${names[c]}`):`${t.ui[special]} | 1win329.ru | ${names[c]}`;
+ const description=home?t.lead:idx>=0?(t.seoDescriptions?.[idx]||t.topics[idx][1]):slug==='kontakty'?t.contact:slug==='o-proekte'?t.about:t.faq.map(([q])=>q).join(' ');
  const lead=home?t.lead:idx>=0?t.topics[idx][1]:slug==='kontakty'?t.contact:slug==='o-proekte'?t.about:t.lead;
  let body='';
- if(home)body=`<a class="banner" href="${site.aff}" rel="nofollow sponsored noopener" target="_blank"><img src="/img/locales/${c}.svg" alt="1win — ${esc(t.ui[4])}, ${esc(t.ui[5])}" width="1200" height="630"></a>`+slugs.map((_,i)=>block(c,t,i)+(i===2||i===5?`<p>${cta(t)}</p>`:'')).join('')+faq(t);
+ if(home)body=`<a class="banner" href="${site.aff}" rel="nofollow sponsored noopener" target="_blank"><img src="/img/locales/${c}.svg" alt="1win — ${esc(t.ui[4])}, ${esc(t.ui[5])}" width="1200" height="630"></a>`+slugs.map((_,i)=>block(c,t,i)+(i===2||i===5?`<p>${cta(t)}</p>`:'')).join('')+(t.homeExtra||'')+faq(t);
  else if(idx>=0){
   const related={0:[1,3],1:[0,3],2:[0,7],3:[0,2],4:[6,7],5:[6,7],6:[2,7],7:[2,0]}[idx];
   body=block(c,t,idx,true)+`<p>${cta(t)}</p><h2>${esc(t.ui[17])}</h2>`+related.map(i=>`<section><h3><a href="${href(c,slugs[i])}">${esc(t.topics[i][0])}</a></h3><p>${esc(t.topics[i][1])}</p><a href="${href(c,slugs[i])}">${esc(t.ui[11])} →</a></section>`).join('');
  }else if(slug==='faq')body=faq(t)+`<p>${cta(t)}</p>`;
  else body=`<h2>${esc(t.ui[special])}</h2><p>${esc(slug==='kontakty'?t.contact:t.about)}</p><p><a href="mailto:info@1win329.ru">info@1win329.ru</a></p><h2>${esc(t.ui[12])}</h2><ul>${primary.slice(0,9).map((_,i)=>`<li>${link(c,i,t)}</li>`).join('')}</ul>`;
- const canonical=origin+href(c,slug),schema=[{'@context':'https://schema.org','@type':'WebPage',name:title,description,url:canonical,inLanguage:c,isPartOf:{'@type':'WebSite',name:'1win329.ru',url:origin+'/'} }];
+ const canonical=origin+href(c,slug),schema=[{'@context':'https://schema.org','@type':'WebPage',name:title,description,url:canonical,inLanguage:languageTag(c),isPartOf:{'@type':'WebSite',name:'1win329.ru',url:origin+'/'} }];
  if(home||slug==='faq')schema.push({'@context':'https://schema.org','@type':'FAQPage',mainEntity:t.faq.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))});
- return `<!doctype html><html lang="${c}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${canonical}">${alts(slug)}<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${canonical}"><meta property="og:type" content="website"><meta property="og:locale" content="${c==='ro-MD'?'ro_MD':c}"><meta property="og:image" content="${origin}/img/locales/${c}.png"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b1230"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css?v=20">${verifications}<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script></head><body><a class="skip" href="#main">${esc(t.ui[18])}</a>${header(c,slug,t)}<main id="main"><section class="hero"><div class="wrap"><h1>${esc(home?t.title:idx>=0?t.topics[idx][0]:t.ui[special])}</h1><p class="lead">${esc(lead)}</p><div class="hero-cta">${cta(t,'btn btn-main btn-lg')}<a class="btn btn-ghost btn-lg" href="#content">${esc(t.ui[11])}</a></div></div></section><div class="wrap grid"><article class="art" id="content">${body}</article>${side(c,t)}</div></main>${footer(c,t)}${scripts}<script src="/languages.js" defer></script></body></html>`;
+ return `<!doctype html><html lang="${languageTag(c)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${canonical}">${alts(slug)}<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${canonical}"><meta property="og:type" content="website"><meta property="og:locale" content="${ogLocale(c)}"><meta property="og:image" content="${origin}/img/locales/${c}.png"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b1230"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css?v=21">${verifications}<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script></head><body><a class="skip" href="#main">${esc(t.ui[18])}</a>${header(c,slug,t)}<main id="main"><section class="hero"><div class="wrap"><h1>${esc(pageH1)}</h1><p class="lead">${esc(lead)}</p><div class="hero-cta">${cta(t,'btn btn-main btn-lg')}<a class="btn btn-ghost btn-lg" href="#content">${esc(t.ui[11])}</a></div></div></section><div class="wrap grid"><article class="art" id="content">${body}</article>${side(c,t)}</div></main>${footer(c,t)}${scripts}<script src="/languages.js" defer></script></body></html>`;
 }
 for(const c of all){
  const t=c==='ru'?ru:locales[c];banner(c,t);
  if(c==='ru'){
   for(const p of site.pages){let file=path.join(out,p.slug==='/'?'':p.slug,'index.html'),html=fs.readFileSync(file,'utf8');html=html.replace(/<header\b[\s\S]*?<\/header>/,header(c,p.slug,t)).replace(/<footer\b[\s\S]*?<\/footer>/,footer(c,t));html=html.replace('</head>',alts(p.slug)+`<meta property="og:image" content="${origin}/img/locales/ru.png"><meta name="twitter:card" content="summary_large_image"></head>`);html=html.replace(/<p class="rg">[\s\S]*?<\/p>/g,'').replace(/<p class="crumbs">[\s\S]*?<\/p>/g,'');html=html.replace('</body>','<script src="/languages.js" defer></script></body>');fs.writeFileSync(file,html);urls.push(origin+href(c,p.slug));}
  }else{
-  if(t.ui.length!==20||t.topics.length!==8||t.topics.some(a=>a.length!==3))throw Error('Incomplete '+c);
+  if(t.ui.length!==20||t.topics.length!==8||t.topics.some(a=>a.length<3))throw Error('Incomplete '+c);
   for(const slug of ['/',...primary]){let dir=path.join(out,c,slug==='/'?'':slug);fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,'index.html'),render(c,slug,t));urls.push(origin+href(c,slug));}
  }
 }
 fs.writeFileSync(path.join(out,'languages.js'),`document.querySelectorAll('.site-language-picker a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('1win329-language',a.hreflang)}catch(e){}})});document.addEventListener('click',function(e){document.querySelectorAll('.site-language-picker[open]').forEach(function(d){if(!d.contains(e.target))d.open=false})});document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('.site-language-picker[open]').forEach(function(d){d.open=false;d.querySelector('summary').focus()})});`);
-fs.writeFileSync(path.join(out,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(u=>`<url><loc>${u}</loc></url>`).join('')}</urlset>`);
-for(const c of all)fs.writeFileSync(path.join(out,`sitemap-${c}.xml`),`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.filter(u=>c==='ru'?!all.filter(x=>x!=='ru').some(x=>new URL(u).pathname.startsWith('/'+x+'/')):new URL(u).pathname.startsWith('/'+c+'/')).map(u=>`<url><loc>${u}</loc></url>`).join('')}</urlset>`);
+const lastmod=new Date().toISOString().slice(0,10);
+fs.writeFileSync(path.join(out,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(u=>`<url><loc>${u}</loc><lastmod>${lastmod}</lastmod></url>`).join('')}</urlset>`);
+for(const c of all)fs.writeFileSync(path.join(out,`sitemap-${c}.xml`),`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.filter(u=>c==='ru'?!all.filter(x=>x!=='ru').some(x=>new URL(u).pathname.startsWith('/'+x+'/')):new URL(u).pathname.startsWith('/'+c+'/')).map(u=>`<url><loc>${u}</loc><lastmod>${lastmod}</lastmod></url>`).join('')}</urlset>`);
 fs.writeFileSync(path.join(out,'BingSiteAuth.xml'),'<?xml version="1.0"?><users><user>0DE36A8DCEE7B75181435A6ED39F3AAC</user></users>');
 console.log(`Localized ${urls.length} pages in ${all.length} languages`);
+
