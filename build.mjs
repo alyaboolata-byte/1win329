@@ -42,7 +42,7 @@ ${site.metrika ? `<script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a
 <header class="hdr"><div class="wrap hdr-in"><a class="logo" href="/"><img src="/img/1win-logo.png" width="112" height="58" alt="1win"></a>
 <nav class="nav" id="nav" aria-label="Главное меню">${nav}</nav>
 <div class="hdr-cta"><a class="hdr-grab" href="${site.aff}" rel="nofollow sponsored noopener" target="_blank"><img src="/img/grab-bonus.png" alt="Grab your bonus — 1win" height="40"></a><a class="btn btn-ghost" href="/vhod/">Вход</a><a class="btn btn-main" href="/registraciya/">Регистрация</a></div>
-<button class="burger" aria-label="Меню" onclick="document.getElementById('nav').classList.toggle('open')">☰</button></div></header>
+<button class="burger" type="button" aria-label="Меню" aria-controls="nav" aria-expanded="false" onclick="var n=document.getElementById('nav');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))"><span class="burger-lines" aria-hidden="true"><i></i><i></i><i></i></span></button></div></header>
 <main id="main">
 <section class="hero"><div class="wrap">
 <h1>${esc(h1)}</h1><p class="lead">${esc(lead)}</p>
