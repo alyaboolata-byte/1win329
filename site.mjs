@@ -77,12 +77,12 @@ export default {
 
 
 <section class="product-showcase" aria-labelledby="product-visuals-ru"><h2 id="product-visuals-ru">Интерфейс и разделы 1win</h2><div class="product-grid">
-<figure><a class="product-shot" href="${aff}" rel="nofollow sponsored noopener" target="_blank"><img src="/img/product/product-home.png" alt="Главная страница 1win" width="1600" height="1024" loading="lazy"></a><figcaption><a href="/vhod/">Вход в 1win</a></figcaption></figure>
-<figure><a class="product-shot" href="${aff}" rel="nofollow sponsored noopener" target="_blank"><img src="/img/product/product-tablet.png" alt="1win на планшете" width="1600" height="1024" loading="lazy"></a><figcaption><a href="/sport/">Спорт и события</a></figcaption></figure>
-<figure><a class="product-shot" href="${aff}" rel="nofollow sponsored noopener" target="_blank"><img src="/img/product/product-casino.png" alt="Казино 1win" width="1600" height="1024" loading="lazy"></a><figcaption><a href="/casino/">Казино и live-игры</a></figcaption></figure>
-<figure><a class="product-shot" href="${aff}" rel="nofollow sponsored noopener" target="_blank"><img src="/img/product/product-app.png" alt="Мобильное приложение 1win" width="1600" height="1024" loading="lazy"></a><figcaption><a href="/skachat/">Приложение 1win</a></figcaption></figure>
-<figure><a class="product-shot" href="${aff}" rel="nofollow sponsored noopener" target="_blank"><img src="/img/product/product-registration.png" alt="Форма регистрации 1win" width="1600" height="1024" loading="lazy"></a><figcaption><a href="/registraciya/">Регистрация</a></figcaption></figure>
-<figure><a class="product-shot" href="${aff}" rel="nofollow sponsored noopener" target="_blank"><img src="/img/product/product-games.png" alt="Игры 1win: Lucky Jet, Aviator и слоты" width="1600" height="1024" loading="lazy"></a><figcaption><a href="/casino/">Игры и слоты</a></figcaption></figure>
+<figure><a class="product-shot" href="${aff}" rel="nofollow sponsored noopener" target="_blank"><img src="/img/product/product-home.webp" alt="Главная страница 1win" width="1600" height="1024" loading="lazy"></a><figcaption><a href="/vhod/">Вход в 1win</a></figcaption></figure>
+<figure><a class="product-shot" href="${aff}" rel="nofollow sponsored noopener" target="_blank"><img src="/img/product/product-tablet.webp" alt="1win на планшете" width="1600" height="1024" loading="lazy"></a><figcaption><a href="/sport/">Спорт и события</a></figcaption></figure>
+<figure><a class="product-shot" href="${aff}" rel="nofollow sponsored noopener" target="_blank"><img src="/img/product/product-casino.webp" alt="Казино 1win" width="1600" height="1024" loading="lazy"></a><figcaption><a href="/casino/">Казино и live-игры</a></figcaption></figure>
+<figure><a class="product-shot" href="${aff}" rel="nofollow sponsored noopener" target="_blank"><img src="/img/product/product-app.webp" alt="Мобильное приложение 1win" width="1600" height="1024" loading="lazy"></a><figcaption><a href="/skachat/">Приложение 1win</a></figcaption></figure>
+<figure><a class="product-shot" href="${aff}" rel="nofollow sponsored noopener" target="_blank"><img src="/img/product/product-registration.webp" alt="Форма регистрации 1win" width="1600" height="1024" loading="lazy"></a><figcaption><a href="/registraciya/">Регистрация</a></figcaption></figure>
+<figure><a class="product-shot" href="${aff}" rel="nofollow sponsored noopener" target="_blank"><img src="/img/product/product-games.webp" alt="Игры 1win: Lucky Jet, Aviator и слоты" width="1600" height="1024" loading="lazy"></a><figcaption><a href="/casino/">Игры и слоты</a></figcaption></figure>
 </div></section>
 
 <h2>Разделы 1win</h2>
