@@ -7,7 +7,7 @@ const ptBR = {
   ],
   seoHomeTitle: '1win Brasil: site oficial, entrar, bônus e aplicativo',
   title: '1win Brasil: site oficial, entrar, cassino e apostas',
-  lead: 'Acesse as informações essenciais da 1win no Brasil: login, cadastro, bônus com o código GETMY500, aplicativo, cassino, apostas esportivas, depósitos e saques. Cada seção abaixo aprofunda um objetivo de busca sem repetir o mesmo texto.',
+  lead: 'Acesse as informações essenciais da 1win no Brasil: login, cadastro, bônus com o código GETMY500, aplicativo, cassino, apostas esportivas, depósitos e saques. Escolha o assunto para ver instruções detalhadas.',
   h1s: [
     '1win entrar: login na conta pelo Brasil',
     '1win site alternativo e acesso atualizado',
@@ -109,7 +109,7 @@ const ptBR = {
     </div></section>
     <section><h2>Termos usados por jogadores brasileiros</h2>
     <p><strong>Entrar</strong> e <strong>login</strong> levam à mesma área da conta. <strong>Baixar 1win</strong> normalmente indica o aplicativo Android ou o acesso móvel no iPhone. <strong>Depósito</strong> adiciona saldo; <strong>saque</strong> solicita a retirada. <strong>Odd</strong> é a cotação registrada no bilhete no momento da confirmação.</p>
-    <p>As páginas foram separadas para que cada intenção tenha um destino único. A página inicial resume a plataforma; login, cadastro, bônus, aplicativo, cassino, esportes e pagamentos possuem explicações próprias e links entre si.</p></section>
+    <p>A página inicial resume a plataforma. Para seguir sem se perder, use os atalhos de login, cadastro, bônus, aplicativo, cassino, esportes ou pagamentos e volte ao menu quando quiser trocar de assunto.</p></section>
   `,
   faq: [
     ['Como entrar na 1win pelo Brasil?','Abra a página Entrar, informe o telefone ou e-mail usado no cadastro e a senha. Se o domínio não abrir, use o acesso alternativo ou a versão móvel.'],
