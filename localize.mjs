@@ -67,6 +67,20 @@ for(const c of all){
  }
 }
 fs.writeFileSync(path.join(out,'languages.js'),`document.querySelectorAll('.site-language-picker a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('1win329-language',a.hreflang)}catch(e){}})});document.addEventListener('click',function(e){document.querySelectorAll('.site-language-picker[open]').forEach(function(d){if(!d.contains(e.target))d.open=false})});document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('.site-language-picker[open]').forEach(function(d){d.open=false;d.querySelector('summary').focus()})});var s=document.querySelector('[data-sticky-actions]');if(s){var u=function(){s.classList.toggle('is-visible',window.scrollY>80)};u();addEventListener('scroll',u,{passive:true})}`);
+const clarityId='z4hga74dmt';
+const clarityTag=`<script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","${clarityId}");</script>`;
+function finalizeHtml(dir){
+ for(const entry of fs.readdirSync(dir,{withFileTypes:true})){
+  const file=path.join(dir,entry.name);
+  if(entry.isDirectory())finalizeHtml(file);
+  else if(entry.isFile()&&entry.name==='index.html'){
+   let html=fs.readFileSync(file,'utf8').replaceAll('—','-').replaceAll('–','-');
+   if(!html.includes('clarity.ms/tag/'))html=html.replace('</head>',clarityTag+'</head>');
+   fs.writeFileSync(file,html);
+  }
+ }
+}
+finalizeHtml(out);
 const lastmod=new Date().toISOString().slice(0,10);
 fs.writeFileSync(path.join(out,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(u=>`<url><loc>${u}</loc><lastmod>${lastmod}</lastmod></url>`).join('')}</urlset>`);
 for(const c of all)fs.writeFileSync(path.join(out,`sitemap-${c}.xml`),`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.filter(u=>c==='ru'?!all.filter(x=>x!=='ru').some(x=>new URL(u).pathname.startsWith('/'+x+'/')):new URL(u).pathname.startsWith('/'+c+'/')).map(u=>`<url><loc>${u}</loc><lastmod>${lastmod}</lastmod></url>`).join('')}</urlset>`);
