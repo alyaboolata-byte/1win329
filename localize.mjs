@@ -31,6 +31,8 @@ const footer=(c,t)=>`<footer class="ftr"><div class="wrap"><nav class="ftr-nav">
 const stickyActions=t=>`<nav class="sticky-actions" aria-label="${esc(t.ui[19])}" data-sticky-actions><a class="sticky-login" href="${site.aff}" rel="nofollow sponsored noopener" target="_blank">${esc(t.ui[0])}</a><a class="sticky-register" href="${site.aff}" rel="nofollow sponsored noopener" target="_blank">${esc(t.ui[2])}</a></nav>`;
 const faq=t=>`<h2>${esc(t.ui[8])}</h2>${t.faq.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}`;
 const block=(c,t,i,full=false)=>`<section class="topic-section" id="topic-${slugs[i]}"><h2>${esc(t.topics[i][0])}</h2>${t.topics[i].slice(1).map(p=>`<p>${esc(p)}</p>`).join('')}${full?'':`<a class="topic-read" href="${href(c,slugs[i])}">${esc(t.ui[11])} →</a>`}</section>`;
+const productVisuals=[['product-home.png',0],['product-tablet.png',5],['product-casino.png',4],['product-app.png',3],['product-registration.png',2],['product-games.png',4]];
+const productGallery=(c,t)=>`<section class="product-showcase" aria-labelledby="product-visuals-${c}"><h2 id="product-visuals-${c}">${esc(t.ui[12])} 1win</h2><div class="product-grid">${productVisuals.map(([src,i])=>`<figure><a class="product-shot" href="${site.aff}" rel="nofollow sponsored noopener" target="_blank"><img src="/img/product/${src}" alt="${esc(t.topics[i][0])} — 1win" width="1600" height="1024" loading="lazy"></a><figcaption><a href="${href(c,slugs[i])}">${esc(t.topics[i][0])}</a></figcaption></figure>`).join('')}</div></section>`;
 const side=(c,t)=>`<aside class="side"><div class="card"><strong>${esc(t.ui[12])}</strong>${primary.map((_,i)=>link(c,i,t)).join('')}</div><div class="card promo"><strong>1win</strong>${cta(t)}</div></aside>`;
 const previewLogo=fs.readFileSync('img/1win-logo.png').toString('base64');
 fs.mkdirSync(path.join(out,'img','locales'),{recursive:true});
@@ -45,7 +47,7 @@ function render(c,slug,t){
  const description=home?t.lead:idx>=0?(t.seoDescriptions?.[idx]||t.topics[idx][1]):slug==='kontakty'?t.contact:slug==='o-proekte'?t.about:t.faq.map(([q])=>q).join(' ');
  const lead=home?t.lead:idx>=0?t.topics[idx][1]:slug==='kontakty'?t.contact:slug==='o-proekte'?t.about:t.lead;
  let body='';
- if(home)body=`<a class="banner" href="${site.aff}" rel="nofollow sponsored noopener" target="_blank"><img src="/img/locales/${c}.svg" alt="1win — ${esc(t.ui[4])}, ${esc(t.ui[5])}" width="1200" height="630"></a>`+slugs.map((_,i)=>block(c,t,i)+(i===2||i===5?`<p>${cta(t)}</p>`:'')).join('')+(t.homeExtra||'')+faq(t);
+ if(home)body=`<a class="banner" href="${site.aff}" rel="nofollow sponsored noopener" target="_blank"><img src="/img/locales/${c}.svg" alt="1win — ${esc(t.ui[4])}, ${esc(t.ui[5])}" width="1200" height="630"></a>`+productGallery(c,t)+slugs.map((_,i)=>block(c,t,i)+(i===2||i===5?`<p>${cta(t)}</p>`:'')).join('')+(t.homeExtra||'')+faq(t);
  else if(idx>=0){
   const related={0:[1,3],1:[0,3],2:[0,7],3:[0,2],4:[6,7],5:[6,7],6:[2,7],7:[2,0]}[idx];
   body=block(c,t,idx,true)+`<p>${cta(t)}</p><h2>${esc(t.ui[17])}</h2>`+related.map(i=>`<section><h3><a href="${href(c,slugs[i])}">${esc(t.topics[i][0])}</a></h3><p>${esc(t.topics[i][1])}</p><a href="${href(c,slugs[i])}">${esc(t.ui[11])} →</a></section>`).join('');
