@@ -84,6 +84,39 @@ finalizeHtml(out);
 const lastmod=new Date().toISOString().slice(0,10);
 fs.writeFileSync(path.join(out,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(u=>`<url><loc>${u}</loc><lastmod>${lastmod}</lastmod></url>`).join('')}</urlset>`);
 for(const c of all)fs.writeFileSync(path.join(out,`sitemap-${c}.xml`),`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.filter(u=>c==='ru'?!all.filter(x=>x!=='ru').some(x=>new URL(u).pathname.startsWith('/'+x+'/')):new URL(u).pathname.startsWith('/'+c+'/')).map(u=>`<url><loc>${u}</loc><lastmod>${lastmod}</lastmod></url>`).join('')}</urlset>`);
+const llmsText=`# 1win329.ru
+
+> Multilingual informational resource about the 1win platform: account access, login, working mirrors, registration, mobile application, casino, sports betting, bonuses, deposits, withdrawals and support.
+
+## Main pages
+
+- [Homepage](https://1win329.ru/)
+- [1win login](https://1win329.ru/vhod/)
+- [Current 1win mirror](https://1win329.ru/zerkalo/)
+- [Registration](https://1win329.ru/registraciya/)
+- [Download the 1win app](https://1win329.ru/skachat/)
+- [1win casino](https://1win329.ru/casino/)
+- [1win sports betting](https://1win329.ru/sport/)
+- [Bonuses and promo offers](https://1win329.ru/bonus/)
+- [Deposits and withdrawals](https://1win329.ru/vyvod/)
+- [Frequently asked questions](https://1win329.ru/faq/)
+- [Contacts](https://1win329.ru/kontakty/)
+- [About this website](https://1win329.ru/o-proekte/)
+
+## Localized editions
+
+${all.map(c=>`- [${names[c]}](${origin+href(c)})`).join('\\n')}
+
+## Content scope
+
+The website contains separate localized pages for the main 1win search intents in 17 languages. Each edition covers access, login, mirrors, registration, application installation, casino, sports, bonuses, payments and frequently asked questions.
+
+## Technical files
+
+- [XML sitemap](https://1win329.ru/sitemap.xml)
+- [Robots directives](https://1win329.ru/robots.txt)
+`;
+fs.writeFileSync(path.join(out,'llms.txt'),llmsText);
 fs.writeFileSync(path.join(out,'BingSiteAuth.xml'),'<?xml version="1.0"?><users><user>0DE36A8DCEE7B75181435A6ED39F3AAC</user></users>');
 console.log(`Localized ${urls.length} pages in ${all.length} languages`);
 
