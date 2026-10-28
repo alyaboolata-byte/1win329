@@ -37,6 +37,7 @@ function shell({ slug, title, description, h1, lead, body, schema = "WebPage", f
 ${site.verification.map(([n,c]) => `<meta name="${n}" content="${c}">`).join("")}
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 ${site.metrika ? `<script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(${site.metrika},"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});</script><noscript><div><img src="https://mc.yandex.ru/watch/${site.metrika}" style="position:absolute;left:-9999px" alt=""></div></noscript>` : ""}
+<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","z4hga74dmt");</script>
 </head><body>
 <a class="skip" href="#main">К содержанию</a>
 <header class="hdr"><div class="wrap hdr-in"><a class="logo" href="/"><img src="/img/1win-logo.png" width="112" height="58" alt="1win"></a>
