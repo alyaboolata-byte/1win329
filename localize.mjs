@@ -105,7 +105,7 @@ const llmsText=`# 1win329.ru
 
 ## Localized editions
 
-${all.map(c=>`- [${names[c]}](${origin+href(c)})`).join('\\n')}
+${all.map(c=>`- [${names[c]}](${origin+href(c)})`).join('\n')}
 
 ## Content scope
 
