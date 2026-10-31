@@ -47,11 +47,11 @@ ${site.metrika ? `<script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a
 <main id="main">
 <section class="hero"><div class="wrap">
 <h1>${esc(h1)}</h1><p class="lead">${esc(lead)}</p>
-<div class="hero-cta"><a class="btn btn-main btn-lg" href="https://r1wlulu.life/?p=7csvm" rel="nofollow sponsored noopener" target="_blank">${esc(site.ctaText)}</a><a class="btn btn-ghost btn-lg" href="/${site.heroAlt[0]}/">${esc(site.heroAlt[1])}</a></div>
+<div class="hero-cta"><a class="btn btn-main btn-lg" href="https://go.apswatchbracelet.com/1win329-ru" rel="nofollow sponsored noopener" target="_blank">${esc(site.ctaText)}</a><a class="btn btn-ghost btn-lg" href="/${site.heroAlt[0]}/">${esc(site.heroAlt[1])}</a></div>
 </div></section>
 <div class="wrap grid"><article class="art">${articleBanner(slug)}${verdictBlock(verdict)}${body}</article>
 <aside class="side"><div class="card"><strong>Разделы</strong>${site.side.map(([p,t]) => `<a href="/${p}/">${esc(t)}</a>`).join("")}</div>
-<div class="card promo"><strong>${esc(site.brandName)}</strong><p>${esc(site.sideText)}</p><a class="btn btn-main" href="https://r1wlulu.life/?p=7csvm" rel="nofollow sponsored noopener" target="_blank">Регистрация</a></div></aside></div>
+<div class="card promo"><strong>${esc(site.brandName)}</strong><p>${esc(site.sideText)}</p><a class="btn btn-main" href="https://go.apswatchbracelet.com/1win329-ru" rel="nofollow sponsored noopener" target="_blank">Регистрация</a></div></aside></div>
 </main>
 ${bottomSupport()}<footer class="ftr"><div class="wrap"><nav class="ftr-nav">${footNav}</nav>
 <p class="ftr-copy">© ${new Date().getFullYear()} ${esc(site.domain)}</p></div></footer>
@@ -63,10 +63,10 @@ const bannerLink = ({ src, alt }) => `<a class="banner" href="${site.aff}" rel="
 // Блок акций: сетка карточек с кнопками, широкий баннер поддержки, кнопка-полоса.
 const promoBlock = () => {
   const [gift, dep, cashback, support, grab] = site.banners;
-  const card = (bn, cta, cls = "btn-green") => `<div class="pcard"><a class="pimg" href="${site.aff}" rel="nofollow sponsored noopener" target="_blank"><img src="${bn.src}" alt="${esc(bn.alt)}" loading="lazy"></a><a class="btn ${cls}" href="https://r1wlulu.life/?p=7csvm" rel="nofollow sponsored noopener" target="_blank">${cta}</a></div>`;
+  const card = (bn, cta, cls = "btn-green") => `<div class="pcard"><a class="pimg" href="${site.aff}" rel="nofollow sponsored noopener" target="_blank"><img src="${bn.src}" alt="${esc(bn.alt)}" loading="lazy"></a><a class="btn ${cls}" href="https://go.apswatchbracelet.com/1win329-ru" rel="nofollow sponsored noopener" target="_blank">${cta}</a></div>`;
   return `<section class="promo-block" aria-label="Акции"><h2>Акции и бонусы 1win</h2><div class="promo-grid">${card(gift,"Забрать бонус")}${card(dep,"Получить +100%")}${card(cashback,"Вернуть кешбэк")}</div></section>`;
 };
-const bottomSupport = () => `<section class="bottom-support"><div class="bs-card"><div class="bs-text"><div class="bs-title">Поддержка <span class="bs-pill">24/7</span></div><p>Напишите нам, если остались вопросы</p></div><img class="bs-agent" src="/img/support-agent.png" alt="Консультант поддержки 1win" width="190" height="290" loading="lazy"><a class="bs-btn" href="https://r1wlulu.life/?p=7csvm" rel="nofollow sponsored noopener" target="_blank">Написать в поддержку</a></div></section>`;
+const bottomSupport = () => `<section class="bottom-support"><div class="bs-card"><div class="bs-text"><div class="bs-title">Поддержка <span class="bs-pill">24/7</span></div><p>Напишите нам, если остались вопросы</p></div><img class="bs-agent" src="/img/support-agent.png" alt="Консультант поддержки 1win" width="190" height="290" loading="lazy"><a class="bs-btn" href="https://go.apswatchbracelet.com/1win329-ru" rel="nofollow sponsored noopener" target="_blank">Написать в поддержку</a></div></section>`;
 // тематические баннеры для статей — по слагу страницы
 const pageBanner = {
   registraciya: ["bonus-500-ru.svg", "Бонус 1win +500% на первый депозит, промокод GETMY500"],
@@ -78,7 +78,7 @@ const pageBanner = {
   skachat: ["bonus-500-ru.svg", "Бонус 1win +500% на первый депозит, промокод GETMY500"],
 };
 const articleBanner = slug => pageBanner[slug] ? `<a class="banner art-banner" href="${site.aff}" rel="nofollow sponsored noopener" target="_blank"><img src="/img/${pageBanner[slug][0]}" alt="${esc(pageBanner[slug][1])}" loading="lazy"></a>` : "";
-const bonusCard = () => `${site.heroBanner ? `<a class="banner banner-hero" href="${site.aff}" rel="nofollow sponsored noopener" target="_blank"><img src="${site.heroBanner.src}" alt="${esc(site.heroBanner.alt)}" width="1034" height="394"></a>` : ""}<div class="bonus"><div><span class="eyebrow">Приветственное предложение</span><strong>${esc(site.bonusHeadline)}</strong><p>${esc(site.bonusNote)}</p></div><a class="btn btn-main" href="https://r1wlulu.life/?p=7csvm" rel="nofollow sponsored noopener" target="_blank">${esc(site.ctaText)}</a></div>`;
+const bonusCard = () => `${site.heroBanner ? `<a class="banner banner-hero" href="${site.aff}" rel="nofollow sponsored noopener" target="_blank"><img src="${site.heroBanner.src}" alt="${esc(site.heroBanner.alt)}" width="1034" height="394"></a>` : ""}<div class="bonus"><div><span class="eyebrow">Приветственное предложение</span><strong>${esc(site.bonusHeadline)}</strong><p>${esc(site.bonusNote)}</p></div><a class="btn btn-main" href="https://go.apswatchbracelet.com/1win329-ru" rel="nofollow sponsored noopener" target="_blank">${esc(site.ctaText)}</a></div>`;
 const faqBlock = faq => `<h2>Частые вопросы</h2>${faq.map(([q,a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}`;
 
 async function emit(slug, html) {
