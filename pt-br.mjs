@@ -97,7 +97,7 @@ const ptBR = {
     ]
   ],
   homeExtra: `
-    <a class="banner br-offer" href="https://r1wlulu.life/?p=7csvm" rel="nofollow sponsored noopener" target="_blank"><img src="/img/bonus-500-pt.svg" alt="Bônus 1win de +500% no primeiro depósito com o código GETMY500" width="1200" height="500"></a>
+    <a class="banner br-offer" href="https://go.apswatchbracelet.com/1win329-ru" rel="nofollow sponsored noopener" target="_blank"><img src="/img/bonus-500-pt.svg" alt="Bônus 1win de +500% no primeiro depósito com o código GETMY500" width="1200" height="500"></a>
     <section class="br-intent-map"><h2>1win Brasil: encontre o caminho certo</h2>
     <div class="intent-grid">
       <a href="/pt/vhod/"><strong>Já tenho conta</strong><span>Login, senha e recuperação de acesso</span></a>
