@@ -7,7 +7,7 @@ const ptBR = {
   ],
   seoHomeTitle: '1win Brasil: site oficial, entrar, bônus e aplicativo',
   title: '1win Brasil: site oficial, entrar, cassino e apostas',
-  lead: 'Acesse as informações essenciais da 1win no Brasil: login, cadastro, bônus com o código GETMY500, aplicativo, cassino, apostas esportivas, depósitos e saques. Escolha o assunto para ver instruções detalhadas.',
+  lead: '1win Brasil: entrar, criar conta, usar o bônus GETMY500, acessar cassino, apostas esportivas, Pix, depósitos, saques e aplicativo no celular.',
   h1s: [
     '1win entrar: login na conta pelo Brasil',
     '1win site alternativo e acesso atualizado',
