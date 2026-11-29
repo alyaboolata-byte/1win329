@@ -110,6 +110,7 @@ const ptBR = {
     <section><h2>Termos usados por jogadores brasileiros</h2>
     <p><strong>Entrar</strong> e <strong>login</strong> levam à mesma área da conta. <strong>Baixar 1win</strong> normalmente indica o aplicativo Android ou o acesso móvel no iPhone. <strong>Depósito</strong> adiciona saldo; <strong>saque</strong> solicita a retirada. <strong>Odd</strong> é a cotação registrada no bilhete no momento da confirmação.</p>
     <p>A página inicial resume a plataforma. Para seguir sem se perder, use os atalhos de login, cadastro, bônus, aplicativo, cassino, esportes ou pagamentos e volte ao menu quando quiser trocar de assunto.</p></section>
+    <section><h2>Cadastro em outras plataformas brasileiras</h2><p>Os campos e as etapas de abertura de conta variam entre marcas. Para comparar o processo sem misturar as credenciais da 1win, veja a explicação independente sobre o <a href="https://betano.su/pt-br/betano-cadastro/">cadastro da Betano</a>, incluindo acesso, confirmação de dados e cuidados antes do primeiro depósito.</p></section>
   `,
   faq: [
     ['Como entrar na 1win pelo Brasil?','Abra a página Entrar, informe o telefone ou e-mail usado no cadastro e a senha. Se o domínio não abrir, use o acesso alternativo ou a versão móvel.'],
