@@ -13,7 +13,7 @@ export default {
   cssVersion: 24,
   metrika: 113090391,
   indexnow: "5c81a3f7d92e4b60a7c13e58f024d9b6",
-  verification: [["yandex-verification","29ce33b849001dd3"],["msvalidate.01","F512EF83F18DED91364EBC60BF64807E"]],
+  verification: [["google-site-verification","P6b-klzH9Zz9tTFSncQqIPcFJRJ89jDnilgG3vxOiks"],["yandex-verification","29ce33b849001dd3"],["msvalidate.01","F512EF83F18DED91364EBC60BF64807E"]],
   bonusHeadline: "Бонус +500% на первый депозит с промокодом GETMY500",
   bonusNote: "Введите GETMY500 в поле промокода во время регистрации, затем проверьте активацию предложения в личном кабинете.",
   sideText: "Ставки на спорт, казино и быстрые игры в одном аккаунте. Вход, зеркало и приложение — без лишних шагов.",
